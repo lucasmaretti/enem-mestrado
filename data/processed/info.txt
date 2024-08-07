@@ -1,0 +1,1 @@
+Esse csv dos microdados foi convertido para UTF-8 para que pudesse ser lido com duckDB - a transformação foi feita usando pandas

@@ -17,7 +17,9 @@ SET uf_escola = COALESCE(SG_UF_ESC, SG_UF_PROVA);
 -- Creating filtered table
 CREATE TABLE enem_2023_filtered AS
 SELECT
+  NO_MUNICIPIO_ESC AS municipio_escola_original,
   municipio_escola,
+  NO_MUNICIPIO_PROVA AS municipio_prova,
   cod_municipio_escola,
   uf_escola,
   TP_FAIXA_ETARIA AS faixa_etaria,
@@ -37,7 +39,8 @@ SELECT
   NU_NOTA_CH AS nota_ch,
   NU_NOTA_LC AS nota_lc,
   NU_NOTA_MT AS nota_mt,
-  ROUND((NU_NOTA_CN + NU_NOTA_CH + NU_NOTA_LC + NU_NOTA_MT) / 4, 3) AS media_provas,
+  NU_NOTA_REDACAO AS nota_redacao,
+  ROUND((NU_NOTA_CN + NU_NOTA_CH + NU_NOTA_LC + NU_NOTA_MT + NU_NOTA_REDACAO) / 5,3) AS media_provas,
   TP_STATUS_REDACAO AS status_redacao,
   Q005 AS qtd_pessoas_moram_residencia,
   CASE Q001

@@ -50,8 +50,8 @@ def write_csv(df, output_file_path, encoding='utf-8', sep=';'):
 
 def main():
     # Parâmetros configuráveis
-    input_file_path = os.getenv('INPUT_FILE_PATH', '/Users/lucasmaretti/Documents/repos/mecai/enem/data/raw/microdados_enem_2023/DADOS/MICRODADOS_ENEM_2023.csv')
-    output_file_path = os.getenv('OUTPUT_FILE_PATH', '/Users/lucasmaretti/Documents/repos/mecai/enem/data/processed/MICRODADOS_ENEM_2023.csv')
+    input_file_path = os.getenv('RAW_DATA_PATH')
+    output_file_path = os.getenv('INTERIM_DATA_PATH')
 
     try:
         df = read_csv(input_file_path)

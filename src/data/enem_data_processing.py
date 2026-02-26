@@ -6,9 +6,9 @@ import duckdb
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
 # Parâmetros configuráveis
-PROCESSED_FILE_PATH = os.getenv('PROCESSED_FILE_PATH', '/Users/lucasmaretti/Documents/repos/mecai/enem/data/interim/MICRODADOS_ENEM_2023.csv')
-SQL_FILE_PATH = os.getenv('SQL_FILE_PATH', '/Users/lucasmaretti/Documents/repos/mecai/enem/src/data/sql/enem_2023_create_filtered_table.sql')
-PARQUET_FILE_PATH = os.getenv('PARQUET_FILE_PATH', '/Users/lucasmaretti/Documents/repos/mecai/enem/data/processed/enem_2023_filtered.parquet')
+PROCESSED_FILE_PATH = os.getenv('INTERIM_DATA_PATH')
+SQL_FILE_PATH = os.getenv('SQL_FILE_PATH')
+PARQUET_FILE_PATH = os.getenv('PARQUET_FILE_PATH')
 
 def connect_to_duckdb():
     """

@@ -3,6 +3,7 @@
 > Dissertação de Mestrado — MECAI (Mestrado Profissional em Matemática, Estatística e Computação Aplicadas à Indústria), ICMC/USP, São Carlos, 2025.
 >
 > **Autor:** Lucas Maretti
+> 
 > **Orientador:** Prof. Dr. Paulino Ribeiro Villas Boas
 
 ---
@@ -11,7 +12,7 @@
 
 Este projeto investiga as influências socioeconômicas no desempenho dos estudantes no **ENEM 2023**, integrando modelos preditivos de **machine learning** com metodologia de **inferência causal**.
 
-O trabalho percorre os três degraus da *Escada da Causalidade* de Judea Pearl:
+O trabalho percorre os três degraus da [*Escada da Causalidade*](https://medium.com/causal-inference/the-ladder-of-causation-climbing-up-in-the-world-of-causal-inference-2-15-7539f92c280d/) de Judea Pearl:
 
 1. **Associação** — modelos de ML identificam quais variáveis mais se correlacionam com alto desempenho
 2. **Intervenção** — a análise causal pergunta: *se a renda familiar de um estudante aumentasse, sua nota melhoraria?*

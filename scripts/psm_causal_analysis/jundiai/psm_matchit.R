@@ -33,10 +33,10 @@ dados_enem <- read.csv("jundiai/dataframe_mediana_jundiai.csv")
 # ===============================================================================
 
 # Verificar balance inicial das covariáveis
-formula_pscore <- tratamento ~ faixa_etaria + cor_raca_branca + 
-  cor_raca_parda + cor_raca_preta + cor_raca_indigena + nivel_educacional_pais_0.5 +
-  nivel_educacional_pais_1.0 + nivel_educacional_pais_1.5 + nivel_educacional_pais_2.0 +
-  nivel_educacional_pais_2.5 + nivel_educacional_pais_3.0
+formula_pscore <- tratamento ~ faixa_etaria +
+  cor_raca_amarela + cor_raca_indigena + cor_raca_nao_informado +
+  cor_raca_parda + cor_raca_preta +
+  nivel_educacional_pais
 
 # Balance antes do matching
 bal_pre <- bal.tab(formula_pscore, data = dados_enem, 
@@ -137,7 +137,10 @@ love.plot(modelo_final, stat = "mean.diffs", threshold = 0.1,
 # Preparar dados para o pacote Matching
 Y <- dados_enem$media_provas
 Tr <- dados_enem$tratamento
-X <- dados_enem[, c("faixa_etaria", "cor_raca_branca", "cor_raca_parda", "cor_raca_preta", "cor_raca_indigena", "nivel_educacional_pais_0.5", "nivel_educacional_pais_1.0", "nivel_educacional_pais_1.5", "nivel_educacional_pais_2.0", "nivel_educacional_pais_2.5", "nivel_educacional_pais_3.0")]
+X <- dados_enem[, c("faixa_etaria",
+                    "cor_raca_amarela", "cor_raca_indigena", "cor_raca_nao_informado",
+                    "cor_raca_parda", "cor_raca_preta",
+                    "nivel_educacional_pais")]
 
 # Matching com erros robustos AI
 match_ai <- Match(Y = Y, Tr = Tr, X = X, 
@@ -150,11 +153,11 @@ summary(match_ai)
 
 # Método 2: Estimação manual com dados matched + erros robustos
 # Modelo linear nos dados matched
-modelo_outcome <- lm(media_provas ~ tratamento + faixa_etaria + cor_raca_branca + 
-                       cor_raca_parda + cor_raca_preta + cor_raca_indigena + nivel_educacional_pais_0.5 +
-                       nivel_educacional_pais_1.0 + nivel_educacional_pais_1.5 + nivel_educacional_pais_2.0 +
-                       nivel_educacional_pais_2.5 + nivel_educacional_pais_3.0,
-                     data = dados_matched, 
+modelo_outcome <- lm(media_provas ~ tratamento + faixa_etaria +
+                       cor_raca_amarela + cor_raca_indigena + cor_raca_nao_informado +
+                       cor_raca_parda + cor_raca_preta +
+                       nivel_educacional_pais,
+                     data = dados_matched,
                      weights = weights)
 
 # Erros robustos clusterizados por pair
@@ -175,16 +178,17 @@ print(erro_robusto)
 
 # 7.1 Sensibilidade a variáveis omitidas (usando diferentes especificações)
 modelos_sensibilidade <- list(
-  "Modelo Base" = lm(media_provas ~ tratamento, 
+  "Modelo Base" = lm(media_provas ~ tratamento,
                      data = dados_matched, weights = weights),
-  
-  "Com Controles Demográficos" = lm(media_provas ~ tratamento + faixa_etaria + cor_raca_branca, 
+
+  "Com Controles Demograficos" = lm(media_provas ~ tratamento + faixa_etaria +
+                                      cor_raca_amarela,
                                     data = dados_matched, weights = weights),
-  
-  "Modelo Completo" = lm(media_provas ~ tratamento + faixa_etaria + cor_raca_branca + 
-                           cor_raca_parda + cor_raca_preta + cor_raca_indigena + nivel_educacional_pais_0.5 +
-                           nivel_educacional_pais_1.0 + nivel_educacional_pais_1.5 + nivel_educacional_pais_2.0 +
-                           nivel_educacional_pais_2.5 + nivel_educacional_pais_3.0,
+
+  "Modelo Completo" = lm(media_provas ~ tratamento + faixa_etaria +
+                           cor_raca_amarela + cor_raca_indigena + cor_raca_nao_informado +
+                           cor_raca_parda + cor_raca_preta +
+                           nivel_educacional_pais,
                          data = dados_matched, weights = weights)
 )
 
@@ -206,8 +210,10 @@ boot_ate <- function(data, indices) {
   data_matched_boot <- match.data(match_boot)
   
   # Estimar ATE
-  modelo_boot <- lm(media_provas ~ tratamento +  faixa_etaria + cor_raca_branca +  cor_raca_parda + cor_raca_preta + nivel_educacional_pais_0.5 + nivel_educacional_pais_1.0 + nivel_educacional_pais_1.5, 
-                    data = data_matched_boot, 
+  modelo_boot <- lm(media_provas ~ tratamento + faixa_etaria +
+                      cor_raca_amarela + cor_raca_parda + cor_raca_preta +
+                      nivel_educacional_pais,
+                    data = data_matched_boot,
                     weights = weights)
   
   return(coef(modelo_boot)["tratamento"])

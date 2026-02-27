@@ -7,12 +7,10 @@ library(ggplot2)
 dados_enem <- read.csv("caruaru/dataframe_mediana_caruaru.csv")
 
 # Definir variáveis
-covariaveis <- c("faixa_etaria", "cor_raca_branca", "cor_raca_parda", "cor_raca_preta",
-                 "cor_raca_indigena", "nivel_educacional_pais_0.5", "nivel_educacional_pais_1.0",
-                 "nivel_educacional_pais_1.5", "nivel_educacional_pais_2.0",
-                 "nivel_educacional_pais_2.5", "nivel_educacional_pais_3.0", 
-                 "nivel_educacional_pais_3.5", "nivel_educacional_pais_4.0",
-                 "nivel_educacional_pais_4.5")
+covariaveis <- c("faixa_etaria",
+                 "cor_raca_amarela", "cor_raca_indigena", "cor_raca_nao_informado",
+                 "cor_raca_parda", "cor_raca_preta",
+                 "nivel_educacional_pais")
 
 X <- dados_enem[, covariaveis]
 tratamento <- dados_enem$tratamento

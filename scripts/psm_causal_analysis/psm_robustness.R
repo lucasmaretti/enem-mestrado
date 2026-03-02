@@ -33,9 +33,21 @@ cidades <- list(
     estimand  = "ATT"
   ),
   list(
+    nome      = "Londrina_PR",
+    label     = "Londrina/PR",
+    arquivo   = "londrina/dataframe_mediana_londrina.csv",
+    estimand  = "ATE"
+  ),
+  list(
     nome      = "Caruaru_PE",
     label     = "Caruaru/PE",
     arquivo   = "caruaru/dataframe_mediana_caruaru.csv",
+    estimand  = "ATE"
+  ),
+  list(
+    nome      = "Sobral_CE",
+    label     = "Sobral/CE",
+    arquivo   = "sobral/dataframe_mediana_sobral.csv",
     estimand  = "ATE"
   ),
   list(
@@ -66,7 +78,7 @@ covariaveis_modelo_a <- c(
   "sexo_M",
   "cor_raca_amarela", "cor_raca_indigena", "cor_raca_nao_informado",
   "cor_raca_parda", "cor_raca_preta",
-  "nivel_educacional_pais"   # variável contínua ordinal (0–5); referência: branca dropada
+  "nivel_educacional_pais"   
 )
 
 # Modelo B (sem educ. pais): apenas demográficas

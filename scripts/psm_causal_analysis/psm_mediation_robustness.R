@@ -27,19 +27,18 @@ set.seed(123)
 
 OUTPUT_DIR <- "robustness_outputs"
 
-demograficas <- c(
+MEDIADOR <- "total_bens_residenciais"
+
+# Confundidores pré-tratamento (inclui escolaridade dos pais — agora confundidor).
+confundidores <- c(
   "faixa_etaria", "sexo_M",
   "cor_raca_amarela", "cor_raca_indigena", "cor_raca_nao_informado",
-  "cor_raca_parda", "cor_raca_preta"
+  "cor_raca_parda", "cor_raca_preta",
+  "nivel_educacional_pais"
 )
-
-demo_str    <- paste(demograficas, collapse = " + ")
-formula_med <- as.formula(
-  paste("nivel_educacional_pais ~ tratamento +", demo_str)
-)
-formula_out <- as.formula(
-  paste("media_provas ~ tratamento + nivel_educacional_pais +", demo_str)
-)
+conf_str    <- paste(confundidores, collapse = " + ")
+formula_med <- as.formula(paste(MEDIADOR, "~ tratamento +", conf_str))
+formula_out <- as.formula(paste("media_provas ~ tratamento +", MEDIADOR, "+", conf_str))
 
 cidades <- list(
   list(nome = "Jundiai_SP",    label = "Jundiaí/SP",    slug = "jundiai"),
@@ -50,7 +49,7 @@ cidades <- list(
 )
 
 limiares <- list(
-  list(nome = "mediana", label = "Mediana"),
+  list(nome = "mediana", label = "Median"),
   list(nome = "q1",      label = "Q1 (25%)"),
   list(nome = "q3",      label = "Q3 (75%)")
 )
@@ -111,7 +110,7 @@ for (cidade in cidades) {
     model.m      = mod_med,
     model.y      = mod_out,
     treat        = "tratamento",
-    mediator     = "nivel_educacional_pais",
+    mediator     = MEDIADOR,
     boot         = TRUE,
     boot.ci.type = "perc",
     sims         = 1000
@@ -146,9 +145,9 @@ for (cidade in cidades) {
   png(arquivo_plot, width = 800, height = 500, res = 110)
   plot(
     sens_obj,
-    main = paste("Sensibilidade da Mediação —", cidade$label),
-    xlab = expression(rho ~ "(correlação entre resíduos)"),
-    ylab = "ACME estimado (pontos no ENEM)"
+    main = paste("Mediation Sensitivity —", cidade$label),
+    xlab = expression(rho ~ "(residual correlation)"),
+    ylab = "Estimated ACME (ENEM points)"
   )
   abline(h = 0, col = "red", lty = 2, lwd = 1.5)
   dev.off()
@@ -219,7 +218,7 @@ for (cidade in cidades) {
       model.m      = mod_med,
       model.y      = mod_out,
       treat        = "tratamento",
-      mediator     = "nivel_educacional_pais",
+      mediator     = MEDIADOR,
       boot         = TRUE,
       boot.ci.type = "perc",
       sims         = 1000
@@ -281,7 +280,7 @@ if (length(resultados_limiar) > 0) {
     data.frame(
       cidade   = r$cidade,
       limiar   = factor(r$limiar,
-                        levels = c("Q1 (25%)", "Mediana", "Q3 (75%)")),
+                        levels = c("Q1 (25%)", "Median", "Q3 (75%)")),
       prop_med = r$prop_med,
       prop_lo  = r$prop_lo,
       prop_hi  = r$prop_hi,
@@ -298,10 +297,10 @@ if (length(resultados_limiar) > 0) {
                   width = 0.15, linewidth = 0.8, color = "#2c7bb6") +
     facet_wrap(~cidade) +
     labs(
-      title    = "Proporção Mediada por Limiar de Tratamento",
-      subtitle = "Robustez da decomposição ACME/Total à definição de 'alta renda'\nIC 95% bootstrap percentile",
-      x = "Limiar de tratamento",
-      y = "Proporção mediada (%)"
+      title    = "Mediated Proportion by Treatment Threshold",
+      subtitle = "Robustness of ACME/Total decomposition to the 'high income' definition\n95% bootstrap percentile CI",
+      x = "Treatment threshold",
+      y = "Mediated proportion (%)"
     ) +
     theme_minimal(base_size = 12)
 
@@ -316,10 +315,10 @@ if (length(resultados_limiar) > 0) {
     geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
     facet_wrap(~cidade) +
     labs(
-      title    = "ACME (Efeito Indireto via Educação dos Pais) por Limiar",
-      subtitle = "Robustez à definição do tratamento | IC 95% bootstrap percentile",
-      x = "Limiar de tratamento",
-      y = "ACME (pontos no ENEM)"
+      title    = "ACME (Indirect Effect via Parental Education) by Threshold",
+      subtitle = "Robustness to treatment definition | 95% bootstrap percentile CI",
+      x = "Treatment threshold",
+      y = "ACME (ENEM points)"
     ) +
     theme_minimal(base_size = 12)
 

@@ -17,22 +17,25 @@ such as purchased schooling inputs remain possible occupants of the direct effec
 \subsection{What is in the direct effect?}
 
 Most of the estimated effect is \textit{direct}---it does not pass through observed household
-assets---which is to say it operates through channels we did not measure. Directness is a
-statement about the mediator, not about the nature of the channels: the black box contains
-whatever the durable-goods count misses. Its credible occupants are of two kinds. One is
-\textit{material but unmeasured}: private schooling, tutoring and preparatory courses,
-transport, nutrition, a dedicated study space---educational inputs bought with income that no
-asset inventory records. The other is the non-material transmission long emphasised in the
-sociology of education: the cultural capital, linguistic repertoire, academic expectations, and
-home routines through which advantaged families convert standing into
-achievement~\cite{bourdieu1986,lareau2003,coleman1966equality}. The mediation decomposition
-alone cannot separate the two. What tilts our reading toward the second is the conjunction with
-the sensitivity analysis: the effect is fragile to exactly the family-background confounding
-that non-material advantage implies, and that fragility is estimated without reference to the
-mediator. On this reading income is substantially a \textit{marker} of these resources rather
-than their source---correlated with them because the same family background produces
-both---which is precisely why intervening on income alone would be expected to move achievement
-little.
+assets---which is to say it operates outside the one channel we measured. Precision matters
+here, because the estimated direct effect pools contents of two different kinds (Figure~\ref{fig:dag}),
+and only one of them is mechanism. The first kind is \textit{genuine but unmeasured channels of
+income}: material inputs bought with income that no asset inventory records---private schooling,
+tutoring and preparatory courses, transport, nutrition, a dedicated study space---and,
+plausibly, ways in which income itself relaxes constraints on home life. These belong to the
+causal effect of income; we simply cannot decompose them. The second kind is \textit{not a
+channel at all}: family-background confounding absorbed by the estimate. The cultural capital,
+linguistic repertoire, academic expectations, and home routines emphasised in the sociology of
+education~\cite{bourdieu1986,lareau2003,coleman1966equality} are, in our design, largely of this
+second kind---they are produced by the same family background that produces income, not by
+income itself, so their contribution to the estimated ``direct effect'' is bias with respect to
+the effect of income, not transmission of it. The mediation decomposition cannot separate any
+of this, and the sensitivity analysis does not distinguish unmeasured material channels from
+non-material ones; what it \textit{does} quantify is how much of the estimate could be the
+second kind---confounding---and the answer is: potentially most of it, under confounding no
+stronger than parental education. On that reading income is substantially a \textit{marker} of
+family advantage rather than its source, which is precisely why intervening on income alone
+would be expected to move achievement little.
 
 \subsection{Not all omitted variables are alike}
 
@@ -58,13 +61,16 @@ We classify the leading candidates accordingly.
     endowment, it is not a separate objection but a component of family-background confounding,
     already the classification's leading threat. On neither reading is it a stronger confounder
     than family background.
-    \item \textbf{School quality and type}---\textit{part mediator, part confounding conduit.}
-    To the extent higher \textit{current} income buys access to better schooling that raises
-    scores, schooling is on the causal pathway, and adjusting for it would block a channel of
-    the very effect we estimate. But school placement also reflects prior socioeconomic
-    trajectory, neighbourhood sorting, and family preferences that predate the income measure;
-    on that margin it transmits family background rather than income, and its omission
-    contributes to confounding rather than mechanism. We do not adjust for it, prioritising the
+    \item \textbf{School quality and type}---\textit{part mediator, part confounding conduit,
+    with timing favouring the latter.} To the extent higher \textit{current} income buys access
+    to better schooling that raises scores, schooling is on the causal pathway, and adjusting
+    for it would block a channel of the very effect we estimate. But school placement also
+    reflects prior socioeconomic trajectory, neighbourhood sorting, and family preferences that
+    predate the income measure---and because our treatment is income \textit{at ENEM
+    registration} while schooling quality accumulates over the preceding decade, much of the
+    schooling variable is plausibly determined before the measured treatment; on that margin it
+    transmits family background rather than current income, and its omission contributes to
+    confounding rather than mechanism. We do not adjust for it, prioritising the
     total effect; the cost is that the direct effect mixes these two roles, a separation our
     data cannot make (Figure~\ref{fig:dag}).
     \item \textbf{Neighbourhood}---\textit{confounder, moderate.} A common cause via local amenities
@@ -122,10 +128,26 @@ The policy inference the predictive evidence suggests---that transferring income
 to raise scores---does not survive the climb. Before stating the conclusion, its scope: our
 estimand is \textit{relative economic position} within a municipality, identified from a median
 split of current income. It is not the dose--response of any particular cash transfer, and ENEM
-scores embody years of accumulated schooling that a transfer near exam time could not reach. The
-inference therefore runs through the quantity a transfer would operate on: the causal footprint
-of income position itself, which we find to be modest, hardly transmitted through the household
-assets we can measure, and fragile to the family advantage income accompanies.
+scores embody years of accumulated schooling that a transfer near exam time could not reach.
+
+An objection deserves to be met head-on: is 0.37~SD actually \textit{small}? As an education
+effect it is not---few school-based interventions reach it---so if it were fully causal, income
+position would be educationally meaningful. But the policy question is not whether income
+position matters; it is what \textit{dose} a feasible transfer delivers against the contrast we
+estimated. That contrast is enormous: the median treated household in our sites has 2.5 to 3.6
+times the per-capita income of the median control household, a gap of roughly R\$\,500 to
+R\$\,2{,}400 per person per month. A transfer at the scale of Bolsa Fam\'ilia---about R\$\,600
+per household per month in 2023, roughly R\$\,150 per capita in a family of four---covers on the
+order of 6\% of that distance in the richest site and 30\% in the poorest. Even taking the
+0.37~SD at face value and scaling linearly, the implied yield of a feasible transfer is a few
+hundredths of a standard deviation---strikingly consistent with what design-based studies find:
+quasi-experimental income variation yields on the order of 0.06~SD per US\$\,1{,}000 of annual
+income~\cite{dahl2012impact}, meta-analytic effects of conditional cash transfers on
+\textit{learning} outcomes are small to null~\cite{garcia2017educational}, and Brazil's own
+flagship transfer shows impacts on enrollment and progression rather than on achievement
+scores~\cite{glewwe2012impact}. Our contribution to that arithmetic is the numerator: the causal
+footprint of income position itself, which we find hardly transmitted through the household
+assets we can measure and fragile to the family advantage income accompanies.
 \textbf{On that evidence, income transfers alone are a weak lever for closing the ENEM gap.}
 The conclusion is stated \textit{conditionally}, and the condition strengthens rather than
 weakens it: if part of the estimated effect is in fact unobserved family background rather than
@@ -144,10 +166,13 @@ The direct effect is a black box largely because the data lack the variables tha
 see a single agenda serving two ends at once. Were INEP to collect cultural-capital and
 home-environment items in the vein of PISA's ESCS index---books in the home, study routines,
 parental expectations and involvement---and to enable school-level linkage and longitudinal
-follow-up~\cite{avvisati2020escs}, the same new variables would (i) shrink the family-background confounding
-that makes our estimate fragile, tightening the causal claim, and (ii) open the mechanism of the
-direct effect, distinguishing cultural from material transmission. Confounding control and mechanism
-identification are, here, the same measurement problem.
+follow-up~\cite{avvisati2020escs}, the same new \textit{constructs} would serve both ends,
+though the two jobs require different time indices: measured at baseline, before the income
+exposure under study, they shrink the family-background confounding that makes our estimate
+fragile, tightening the causal claim; measured longitudinally, downstream of income, they open
+the mechanism of the direct effect, distinguishing cultural from material transmission. It is
+the longitudinal design, not any single variable doing double duty, that makes confounding
+control and mechanism identification the same measurement agenda.
 
 This agenda presupposes data that researchers can actually use. The post-2018 narrowing of access to
 INEP's educational microdata (Section~\ref{sec:introduction}) cuts directly against it, discouraging

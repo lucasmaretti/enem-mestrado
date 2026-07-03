@@ -199,9 +199,12 @@ Household size occupies an ambiguous position in the design: it enters the treat
 (as the denominator of income per capita) and the completion model, but not the primary
 adjustment set, whose covariates are restricted to unambiguously pre-treatment characteristics.
 Table~\ref{tab:hhrobust} re-estimates the AIPW effect with household size added to both the
-propensity and outcome models. The Southern estimates are essentially unchanged; the
-Northeastern ones \textit{rise} by 4--5 points. Nowhere does the adjustment shrink the effect,
-so its exclusion from the primary specification is, if anything, conservative.
+propensity and outcome models. The Southern estimates are essentially unchanged (Londrina moves
+down by half a point); the Northeastern ones \textit{rise} by 4--5 points. The check supports
+the narrower conclusion that adding household size does not materially attenuate the estimated
+effect. Because the variable is causally ambiguous---it enters the treatment's denominator
+mechanically---we do not read the direction of these shifts as establishing the sign of any
+bias in the primary specification.
 
 \begin{table}[ht]
 \centering
@@ -251,6 +254,39 @@ Londrina (PR)   & 2.2 & $<0.05$ \\
 Caruaru (PE)    & 7.3 & 0.10 \\
 Sobral (CE)     & 3.9 & 0.05 \\
 Imperatriz (MA) & 4.7 & 0.05 \\
+\hline
+\end{tabular}
+\end{table}
+
+%%% ----------------------------------------------------------------
+\subsection*{Table S8: Sensitivity analysis on the weighted (entropy-balanced) regression}
+%%% ----------------------------------------------------------------
+
+The partial-$R^2$ sensitivity analysis of the main text operates on the unweighted OLS
+benchmark. Because the primary estimator is weighted, and because the GLM weights leave
+residual imbalance in two sites (Table~\ref{tab:weightdiag}), Table~\ref{tab:sensweighted}
+repeats the analysis on the outcome regression fitted under \textbf{entropy-balancing weights},
+which equalise covariate means exactly. The robustness values are, if anything, slightly higher
+(17--19\% versus 15.5--17.5\%), and the qualitative pattern at the 1$\times$ parental-education
+benchmark is unchanged: the effect is driven to zero in Jundiaí, Londrina, and Sobral,
+attenuated but positive in Caruaru, and survives in Imperatriz. The fragility conclusion is
+therefore not an artefact of conducting the sensitivity analysis on the unweighted benchmark.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Sensitivity to unobserved confounding, weighted (entropy-balancing) outcome
+regression. Columns as in Table~\ref{tab:sensitivity}.}
+\label{tab:sensweighted}
+\begin{tabular}{lrrrc}
+\hline
+Municipality & Estimate & $RV(q{=}1)$ & $RV(\alpha{=}.05)$ & Adjusted @ 1$\times$ par.\ educ. \\
+\hline
+Jundiaí (SP)    & 32.8 & 18.9\% & 16.3\% & $-1.6$ [$-7.1$, 3.8] \\
+Londrina (PR)   & 35.2 & 19.4\% & 17.3\% & $-1.1$ [$-5.7$, 3.5] \\
+Caruaru (PE)    & 35.3 & 19.0\% & 16.9\% & $8.2$ [3.7, 12.7] \\
+Sobral (CE)     & 35.5 & 17.4\% & 15.0\% & $-4.4$ [$-10.1$, 1.2] \\
+Imperatriz (MA) & 35.4 & 18.6\% & 16.6\% & $14.2$ [9.9, 18.5] \\
 \hline
 \end{tabular}
 \end{table}

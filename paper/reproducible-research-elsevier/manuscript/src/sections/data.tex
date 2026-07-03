@@ -42,9 +42,13 @@ estimate. We return to the limits of this generalisability in the discussion.
 
 \paragraph{Treatment} Within each municipality, a candidate is treated if household income
 \textit{per capita}---reported household income divided by the number of residents---exceeds the
-\textbf{local median}, and is a control otherwise. Binarising a continuous variable discards
-information, and we read the resulting estimand accordingly: the effect of moving from the
-lower to the upper half of a community's income distribution, i.e.\ of \textit{relative}
+\textbf{local median}, and is a control otherwise. The median is computed within the
+\textbf{analytic sample of complete test-takers} in each municipality, so the treatment contrast
+is defined on the completer income distribution; the selection correction of
+Section~\ref{sec:methodology} reweights estimates \textit{within} this fixed contrast rather
+than redefining the threshold on the registrant population. Binarising a continuous variable
+discards information, and we read the resulting estimand accordingly: the effect of moving from
+the lower to the upper half of a community's income distribution, i.e.\ of \textit{relative}
 economic advantage, not of a marginal \textit{real}, and not of any particular income level.
 
 \paragraph{Outcome} The candidate's mean ENEM component score, in points; we also report

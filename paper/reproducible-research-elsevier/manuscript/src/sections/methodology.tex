@@ -19,7 +19,13 @@ any specific income level.
 
 Identification rests on three standard assumptions, which we state plainly because the analysis
 is designed around their credibility. \textbf{(i) SUTVA:} one candidate's treatment does not
-affect another's score, and ``above-median income'' denotes a single, common condition.
+affect another's score, and ``above-median income'' can be treated as a single, common
+condition. The second clause is not innocuous: the upper half of a local income distribution
+contains many income levels and correlated bundles of advantage, so it amounts to a
+no-relevant-versions idealisation. We therefore read $\tau$ as a contrast between
+\textit{observed income-position regimes}---what distinguishes households above and below the
+local median as they actually are---rather than as the effect of a specific, manipulable income
+intervention, a distinction the policy discussion returns to (Section~\ref{sec:discussion}).
 \textbf{(ii) Unconfoundedness:} $\{Y_i(1), Y_i(0)\} \perp T_i \mid X_i$, where $X_i$ is the
 pre-treatment covariate vector of Section~\ref{sec:data}---conditional on observed
 characteristics, treatment is as good as randomly assigned. This assumption is untestable, and
@@ -88,6 +94,22 @@ These reweight the analytic sample toward the registrant population on observabl
 selection-corrected estimates we multiply the treatment weights above by $\hat{w}^{\,sel}$,
 stacking the two weighting schemes.
 
+Three clarifications tie this correction to its estimand. \textit{First, what it targets:}
+non-completers have no score, so the corrected quantity is a \textbf{score-if-completed} ATE on
+the registrant population, identified only under the missing-at-random-type assumption that
+completion is conditionally independent of the potential scores given $Z$, with positivity;
+selection on unobserved determinants of completion (motivation, preparedness, work constraints)
+is not addressed, and we flag the small observed movement accordingly
+(Section~\ref{sec:results}). \textit{Second, how the standardisation is taken:} the treatment
+propensity model is necessarily fitted within the completer sample, but both the outcome
+regression and the outer g-computation average are computed under the \textit{combined} weights
+$\hat{w} \cdot \hat{w}^{\,sel}$, so the marginalisation runs over the selection-weighted
+completer covariate distribution---the registrant distribution on observables---rather than the
+raw completer one. \textit{Third, the treatment contrast itself:} the local median that defines
+$T$ is computed within the analytic sample of complete test-takers (Section~\ref{sec:data}),
+and the correction reweights \textit{within} that fixed contrast; it does not redefine the
+threshold on the registrant income distribution.
+
 \subsection{Mediation: does income operate through material resources?}
 
 To ask \textit{how} income raises scores, we decompose its total effect into an indirect path
@@ -106,9 +128,12 @@ estimate the average causal mediated effect (ACME) and average direct effect (AD
 nonparametric bootstrap (2{,}000 resamples, percentile intervals); the models are fitted
 unweighted, so the total effect decomposed is the OLS benchmark of
 Table~\ref{tab:maineffect}. Identification additionally
-requires \textbf{sequential ignorability}---no unobserved confounding of the mediator--outcome
-relationship given $T$ and $X$~\cite{imai2010general}---the analysis's strongest assumption,
-which we stress-test with the mediation sensitivity parameter
+requires \textbf{sequential ignorability}, which bundles three requirements: ignorability of
+treatment with respect to both mediator and outcome given $X$; no unobserved confounding of the
+mediator--outcome relationship given $T$ and $X$; and no mediator--outcome confounder that is
+itself affected by treatment~\cite{imai2010general}. The latter two are the analysis's
+strongest assumptions---the more so given the mediator's stock character noted above---and we
+stress-test the mediator--outcome margin with the sensitivity parameter
 $\rho$~\cite{imai2013identification} (Supplementary Table~\ref{tab:medsens}).
 
 \subsection{Sensitivity to unobserved confounding}
@@ -128,9 +153,11 @@ obtaining them requires matching without replacement, which in these data destro
 balance (post-match $|\mathrm{SMD}|$ up to 1.0), while the with-replacement matching that
 preserves balance reuses control units across pairs and violates the independence the test
 requires. The two requirements cannot be met at once here. The partial-$R^2$ approach operates
-directly on a fitted outcome regression---the OLS benchmark of
+directly on a fitted outcome regression---primarily the OLS benchmark of
 Table~\ref{tab:maineffect}, which tracks the primary AIPW estimate within about two points in
-every city---and needs no matched pairs (see Supplementary Material).
+every city, and, as a check that the conclusion carries over to the weighted estimand, the
+entropy-balanced weighted regression (Supplementary Table~\ref{tab:sensweighted})---and needs
+no matched pairs (see Supplementary Material).
 
 \subsection{Software and reproducibility}
 

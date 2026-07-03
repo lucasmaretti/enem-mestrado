@@ -56,8 +56,11 @@ robustness to specification rather than of any single modelling choice.
     Supplementary Table~\ref{tab:ml}). \textbf{(B)} The same variable's causal footprint is
     modest: the raw within-municipality gap between above- and below-median households (0.60--0.72
     SD) roughly halves after adjustment for pre-treatment confounders, to a consistent
-    $\approx$\,0.37 SD across five heterogeneous municipalities. Predictive rank does not translate
-    into causal magnitude.}
+    $\approx$\,0.37 SD across five heterogeneous municipalities. The two panels operationalise
+    income differently---a continuous predictor in a classifier of scores above 650 (A) versus a
+    binary median-split effect on the mean score (B)---so the figure illustrates the
+    predictive-versus-causal distinction across the paper's two analyses rather than isolating
+    it within a single model. Predictive rank does not translate into causal magnitude.}
     \label{fig:predcausal}
 \end{figure}
 
@@ -75,7 +78,10 @@ point (Supplementary Table~\ref{tab:weightdiag}); and the matching estimator, wh
 balance does satisfy $|\mathrm{SMD}| < 0.1$ everywhere (Supplementary Table~\ref{tab:balance}),
 agrees, as does OLS. Second, correcting for the income-graded exam-completion selection
 documented in Section~\ref{sec:data} moves the estimates by at most about three points
-(Table~\ref{tab:maineffect}), so differential attrition does not drive the result. A robustness
+(Table~\ref{tab:maineffect}), so completion selection \textit{on the modelled observables} does
+not drive the result; selection on unobserved determinants of completion---motivation,
+preparedness, work constraints---lies beyond the correction's reach
+(Section~\ref{sec:methodology}.3). A robustness
 check that adds household size to the adjustment set---it enters the treatment definition as the
 per-capita denominator, and the completion model, but is not obviously pre-treatment---leaves
 the Southern estimates essentially unchanged and, if anything, \textit{raises} the Northeastern
@@ -101,8 +107,8 @@ robust: stress-testing sequential ignorability with the sensitivity parameter $\
 a residual mediator--outcome correlation of only 0.05--0.10 would drive the ACME to zero in
 every city (Supplementary Table~\ref{tab:medsens}). Unobserved factors that raise both a
 household's assets and its student's score---longer-run family wealth being the obvious
-candidate---would inflate the measured ACME, so the true material share is, if anything, smaller
-than Table~\ref{tab:mediation} reports. Between roughly \textbf{79\% and 94\% of the effect
+candidate---would inflate the measured ACME; the caveat below weighs this against the opposing
+pull of measurement error. Between roughly \textbf{79\% and 94\% of the effect
 bypasses the measured assets}, operating through channels the durable-goods count does not
 capture---which include non-material transmission, but also purchased educational inputs the
 mediator misses (Section~\ref{sec:discussion}).
@@ -161,7 +167,13 @@ plausible unobserved confounding. The partial-$R^2$ machinery attaches to a fitt
 so the analysis is conducted on the OLS benchmark of Table~\ref{tab:maineffect}; because OLS
 tracks the primary AIPW estimate within about two points in every city, we read its robustness
 values as informative about the primary result, while noting they are not formally derived from
-the AIPW estimator. The robustness value is tight across sites: a confounder
+the AIPW estimator. To verify that the fragility is not an artefact of the unweighted benchmark,
+we repeat the analysis on the \textit{entropy-balanced weighted} regression---whose weights
+equalise the covariates exactly, removing the residual GLM imbalance of Supplementary
+Table~\ref{tab:weightdiag}---and obtain robustness values of 17--19\% and the same qualitative
+pattern at the parental-education benchmark: erased in Jundiaí, Londrina, and Sobral, attenuated
+in Caruaru, surviving in Imperatriz (Supplementary Table~\ref{tab:sensweighted}). The robustness
+value is tight across sites: a confounder
 explaining about \textbf{15.5\% to 17.5\%} of the residual variation in \textit{both} treatment
 and outcome would be sufficient to drive the effect to zero (Table~\ref{tab:sensitivity}).
 Benchmarked against the strongest observed confounder, parental education, that threshold is within
@@ -196,9 +208,11 @@ distinction matters that the objection usually elides. If ``ability'' means the 
 education and the other covariates---then its two margins are plausibly asymmetric: it explains
 a substantial share of \textit{score} variation but little of whether the \textit{household}
 sits above or below its community's income median, since a teenager's own ability does not
-determine the family's economic position. On that reading, which we advance as an argued
-assumption rather than an established fact, its confounding strength is bounded below that of
-parental education, and the 1$\times$ benchmark above is conservative as a proxy for it. If
+determine the family's economic position. On that reading, its confounding strength is
+plausibly below that of parental education and the 1$\times$ benchmark above is conservative as
+a proxy for it---a substantive assumption we state rather than a demonstrated bound, since the
+bias depends on the \textit{product} of partial associations with treatment and outcome, and
+ability's unobservability precludes quantifying either margin. If
 instead ``ability'' means the inherited, family-level cognitive endowment---parental ability
 transmitted to children \textit{and} reflected in household income---then it is not a separate
 objection at all: it is a component of exactly the family-background confounding whose

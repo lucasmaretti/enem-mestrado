@@ -1,48 +1,128 @@
 \section{Introduction}\label{sec:introduction}
 
-If you are new to \LaTeX{}, you can check my YouTube video \href{https://youtu.be/CjuYkcA35dw}{\LaTeX{} Masterclass}.
+Brazil's \textit{Exame Nacional do Ensino Médio} (ENEM) is the principal gateway to public
+higher education, mediating access to tuition-free federal universities and to
+income-contingent aid at private ones. Like most measures of academic achievement, ENEM
+performance is steeply stratified by socioeconomic status: across the income distribution,
+average scores rise monotonically~\cite{soares2006}, and the gap between the poorest and
+richest brackets exceeds 160 points in our data---well over a standard deviation. Few empirical
+regularities in Brazilian education are as robust, or as readily invoked to justify
+redistributive policy, as the association between family income and exam performance.
 
-If you are in a hurry, you can check my YouTube video \href{https://youtu.be/g0YdIs4oJm8}{Introduction to \LaTeX{}}.
+That association is also exactly what predictive models recover. In administrative
+microdata and in machine-learning pipelines---including our own---family income emerges as
+the single strongest individual-level predictor of ENEM performance, ahead of parental
+education, school type, and race (Supplementary Table~S1). The temptation is to read this
+predictive dominance as a policy mandate: if income is what most distinguishes high from
+low scorers, then transferring income should most efficiently raise scores. This inference
+is so intuitive that it is rarely stated, let alone tested.
 
-\subsection{How to cite a paper}\label{subsec:how-to-cite-a-paper}
-This is an example on how to cite a paper~\cite{Tartarini2020a}.
+Yet predictive importance and causal importance answer different questions, and a policy
+lever requires the latter. A variable can top a predictive model because it \textit{proxies}
+a web of advantages without itself \textit{producing} the outcome; conditioning on it
+improves prediction whether or not intervening on it would change anything. The distinction
+is the substance of Pearl's ladder of causation, which separates association (rung one) from
+intervention (rung two)~\cite{pearl2009causality}. The policy-relevant claim---``raising
+income raises scores''---lives on the second rung, and nothing about a variable's predictive
+rank guarantees that it survives the climb. The central question of this paper is therefore
+not \textit{whether} income predicts ENEM performance, but \textit{how much} of the
+association is causal, \textit{through what channels} it operates, and \textit{how robust}
+that causal interpretation is to the confounders an observational design cannot rule out.
 
-\subsection{How to add acronyms/nomenclature}\label{subsec:how-to-add-acronyms}
-This is an example on how to add acronyms.
-You can reference the acronym using the command \verb!\ac{t-db}! this will result in the following \ac{t-db}.
-If you use the command \verb!\ac{t-db}! again, it will result in \ac{t-db}.
-You can check the list of acronyms in the \texttt{myacronyms.tex} file.
+Answering the rung-two question from observational data, however, demands an assumption that
+no quantity of data can verify. Identifying a causal effect by covariate adjustment presumes
+\textit{unconfoundedness}---that the variables we condition on capture every common cause of
+income and achievement---and in a domain shaped by ability, expectations, and family
+background, that presumption is rarely fully credible and never directly
+testable~\cite{imbens2015causal}. We therefore decline to rest our conclusions on it.
+Alongside each point estimate we report a formal sensitivity analysis that asks not
+\textit{whether} unobserved confounding is present, but \textit{how strong} it would have to
+be to overturn the result, benchmarked against the strength of the confounders we do
+observe~\cite{cinelli2020making}. The stance is deliberate, because the judgment that
+ultimately licenses a causal claim is substantive rather than statistical: which confounders
+matter, and how much, is a question that domain knowledge---not the data alone---must answer,
+and the analyst's task is to structure the evidence so that such knowledge can be brought to
+bear~\cite{cinelli2020making}. Our aim is to make the fragility of the causal claim explicit
+rather than hidden.
 
-\subsection{Glossary}\label{subsec:glossary}
+That this question can be posed empirically at all owes much to INEP's release of the ENEM
+microdata, an unusually rich public evidence base for studying Brazilian education---the kind
+of resource that lets schooling networks, researchers, and managers ground policy in
+evidence rather than assumption~\cite{microdados2025}. That base, however, sits in contested
+terrain. A recent assessment documents a gradual narrowing of the educational microdata
+released since 2018 and sharpened after 2022 under data-protection rules, alongside a
+measurable decline in the research use of these files and a rise in formal information requests
+to INEP~\cite{microdados2025}. The trajectory is not monotone: in 2026 a judicial ruling
+affirmed INEP's continued public release of anonymised ENEM and school-census
+microdata~\cite{mpf2026microdados}, and a new restricted-access platform was launched to broaden
+secure access~\cite{inep2026sedap}.
+What persists is a tension rather than a simple closure---between privacy protection and
+analytic openness---and it is exactly the tension to worry about in a high-stakes policy domain
+studied, increasingly, with thinner public data and without the causal tools the questions
+require, where a confidently mismeasured effect can misdirect scarce resources. We take that concern as
+motivation rather than subject: what follows is a fully reproducible causal analysis of an
+open---if newly constrained---dataset, on a question where the distance between predictive
+and causal evidence carries direct weight for policy.
 
-This is an example on how to add a glossary.
-You can reference the glossary using the command \verb!\gls{7730}! this will result in the following \gls{7730}.
-You can check the list of glossary terms in the \texttt{myglossary.tex} file.
+We address these questions with ENEM 2023 microdata for five municipalities chosen to span
+Brazil's regional and income range, from Imperatriz (Maranhão) to Jundiaí (São Paulo).
+Within each municipality we define treatment as household income per capita above the local
+median and estimate its effect on ENEM scores using propensity-score matching and, as our
+primary estimator, augmented inverse-probability weighting (AIPW), which yields doubly robust
+point estimates~\cite{glynn2010introduction,robins1994estimation}. Because the analytic
+sample is restricted to candidates who completed all exam components---a post-treatment,
+income-graded selection---we model exam completion and reweight to probe whether attrition
+distorts the estimates. We then ask \textit{how} income operates, decomposing its effect
+through a downstream mediator (household material resources) via causal mediation
+analysis~\cite{imai2010general}. Crucially, and unlike treatments of these data that
+condition on parental education as if it were a channel, we treat parental education as a
+pre-treatment \textit{confounder}: a parent's schooling is fixed long before a household's
+current income and cannot be an effect of it. Finally, we quantify the claim's fragility with
+the formal sensitivity analysis introduced above.
 
-\subsection{How to add a table}\label{subsec:how-to-add-a-table}
-This is an example on how to add a table.
-The table is shown in Table~\ref{tab:example}.
+Climbing the ladder deflates the naive reading at every step. The within-municipality gap
+between students above and below the local median income is 56--72 points; after adjustment,
+roughly half survives---a consistent causal estimate of about 35 points, or
+$\approx$\,0.37 of a standard deviation, stable across all five municipalities and robust to
+completion selection (reweighting moves it by about two to three points). The mechanism,
+however, is not what a material reading would predict: measured household assets mediate
+only about a tenth of the effect, leaving it overwhelmingly \textit{direct} with respect to
+that mediator---operating through channels we do not observe, which include non-material
+transmission but also purchased educational inputs the asset count misses. And the surviving
+estimate is fragile: an unobserved confounder no stronger than parental education would be
+sufficient to erase it in most of the five municipalities. The most-cited candidate, innate
+ability---understood as the child-specific residual after conditioning on parental
+education---is partly defused, since it predicts scores but bears weakly on \textit{household}
+income; broader family background, of which inherited endowments are one component, does not
+enjoy that reprieve.
 
-\input{tables/example_table}
+Taken together, these results recast the income--achievement gap. Most of it is
+compositional; the part plausibly caused by income is modest, does not run through the
+household assets income buys, and cannot be cleanly separated from the family advantage
+income accompanies. The picture that emerges is consistent with a transmission rooted in
+family advantage---the cultural capital, expectations, and home routines that income
+proxies but does not constitute~\cite{bourdieu1986,lareau2003,coleman1966equality}---while
+our design cannot rule out unmeasured material pathways such as school access and quality.
+The policy implication is pointed precisely because it does \textit{not} require settling
+that question: our estimand is relative economic position, not the dose--response of a cash
+transfer, and if part of the estimated effect is in fact unobserved family background, then
+income transfers would do \textit{even less}. Under either reading, cash alone is an
+inefficient instrument for closing the ENEM gap.
 
-\subsection{How to add a figure}\label{subsec:how-to-add-a-figure}
-This is an example on how to add a figure.
-The figure is shown in Figure~\ref{fig:example}.
+This paper makes three contributions. First, it provides causal estimates of the effect of
+relative income on ENEM performance that are consistent across diverse contexts and robust to
+estimator choice and to differential exam completion. Second, it shows that the effect is
+largely \textit{not} transmitted through the household assets we can measure, locating the
+mechanism in unobserved channels---plausibly non-material, though not demonstrably so. Third,
+it bounds the causal claim honestly, demonstrating its sensitivity to family-background
+confounding. More broadly, the
+study is a cautionary case against reading predictive importance---increasingly drawn from
+machine-learning models---as causal or policy importance in educational inequality research.
 
-\begin{figure}[htb!]
-    \centering
-    \includegraphics[width=0.75\textwidth]{figures/example_clima}
-    \caption{This is an example figure.}
-    \label{fig:example}
-\end{figure}
-
-\subsection{How to write numbers}\label{subsec:how-to-write-numbers}
-This is an example on how to write numbers.
-You can write numbers in text using the command \verb!\num{1000}! this will result in the following \num{1000}.
-You can write quantities using the command \verb!\qty{1000}{\m\per\s}! this will result in \qty{1000}{\m\per\s}.
-
-\subsection{How to import a variable}\label{subsec:how-to-import-a-variable}
-This is an example on how to import a variable.
-You can import a variable using the command \verb!\var{example_variable}! this will result in the following \var{example_variable}.
-You can check the list of variables in the \texttt{mydata.tex} file.
-If you want to find out more on how to import variables, you can check my YouTube video \href{https://ctan.org/pkg/datatool}{datatool} package documentation.
+The remainder of the paper is organised as follows. Section~\ref{sec:data} describes the ENEM
+2023 microdata, the within-municipality multi-site design, and the exam-completion selection
+problem. Section~\ref{sec:methodology} presents the estimand, the AIPW estimator and its
+consistency checks, the completion reweighting, the mediation decomposition, and the
+sensitivity analysis. Section~\ref{sec:results} reports the climb from association to
+intervention to mechanism to fragility. Section~\ref{sec:discussion} interprets the findings
+and their policy and data implications, and Section~\ref{sec:conclusions} concludes.

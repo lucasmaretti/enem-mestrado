@@ -1,1 +1,141 @@
-\section{Methodology}\label{sec:methodology}
+\section{Methods}\label{sec:methodology}
+
+\subsection{Estimand and assumptions}
+
+We work in the potential-outcomes framework~\cite{rubin1974estimating,imbens2015causal}. For
+candidate $i$ let $T_i \in \{0,1\}$ indicate above-median household income per capita within
+the candidate's municipality, $Y_i$ the ENEM score, and $Y_i(1), Y_i(0)$ the potential scores
+under each treatment level. Our target is the average treatment effect within each
+municipality,
+\begin{equation}
+    \tau = \mathbb{E}\!\left[\,Y_i(1) - Y_i(0)\,\right],
+\end{equation}
+estimated separately for the five sites rather than pooled, so that $\tau$ is interpreted
+locally and its cross-site stability is an empirical finding rather than an assumption
+(Section~\ref{sec:data}). Because treatment is a within-community median split of a continuous
+variable, $\tau$ is the effect of moving from the lower to the upper half of the local income
+distribution---of \textit{relative} economic position---not of a marginal \textit{real} or of
+any specific income level.
+
+Identification rests on three standard assumptions, which we state plainly because the analysis
+is designed around their credibility. \textbf{(i) SUTVA:} one candidate's treatment does not
+affect another's score, and ``above-median income'' denotes a single, common condition.
+\textbf{(ii) Unconfoundedness:} $\{Y_i(1), Y_i(0)\} \perp T_i \mid X_i$, where $X_i$ is the
+pre-treatment covariate vector of Section~\ref{sec:data}---conditional on observed
+characteristics, treatment is as good as randomly assigned. This assumption is untestable, and
+Section~\ref{sec:methodology}.5 is devoted to probing its failure. \textbf{(iii) Positivity:}
+$0 < \Pr(T_i = 1 \mid X_i) < 1$, which the propensity and weighting diagnostics below assess via
+overlap and post-weighting balance.
+
+\subsection{Estimation of the causal effect}
+
+Our primary estimator combines inverse-probability weighting with regression adjustment---the
+weighted-regression form of \textbf{augmented inverse-probability weighting
+(AIPW)}~\cite{robins1994estimation,glynn2010introduction,robins2007comment}. We state it
+explicitly. First, we estimate the propensity score $\hat{e}(X_i) = \Pr(T_i = 1 \mid X_i)$ by
+logistic regression and form ATE weights
+\begin{equation}
+    \hat{w}_i \;=\; \frac{T_i}{\hat{e}(X_i)} \;+\; \frac{1 - T_i}{1 - \hat{e}(X_i)}.
+\end{equation}
+Second, we fit by weighted least squares, under the weights $\hat{w}_i$, an outcome regression
+of $Y$ on treatment fully interacted with the covariates, $Y \sim T \times X$, and recover the
+effect by g-computation:
+\begin{equation}
+    \hat{\tau} \;=\; \frac{1}{N} \sum_{i=1}^{N}
+    \left[\, \hat{m}_1(X_i) - \hat{m}_0(X_i) \,\right],
+\end{equation}
+where $\hat{m}_t(\cdot)$ is the fitted regression function under $T = t$. This
+IPW-regression-adjustment estimator is \textbf{doubly robust} in the standard sense: it is
+consistent for $\tau$ if \textit{either} the outcome regression \textit{or} the propensity model
+is correctly specified~\cite{robins2007comment,wooldridge2007inverse}. Double robustness is,
+however, a statement about specification, not a finite-sample guarantee, and its weighting leg
+presupposes weights that in fact balance the covariates---a property we verify rather than
+assert. Overlap, effective sample sizes, and post-weighting balance for every site are reported
+in Supplementary Table~\ref{tab:weightdiag}; where the GLM weights leave residual imbalance
+(parental education in Jundiaí and Londrina), we re-estimate with entropy-balancing weights,
+which equalise covariate means exactly by construction, and show the estimates are unchanged to
+within about one point. Standard errors are heteroskedasticity-robust (HC3).\footnote{These standard errors treat the estimated
+propensity weights as fixed and do not propagate first-stage weight-estimation uncertainty. For
+a doubly robust estimator this is defensible when the outcome model is well specified; as a
+check, a two-stage bootstrap that re-estimates \textit{both} the weighting and the outcome model
+on each resample yields standard errors within 0.2 points of the HC3 values in every city---and
+narrower in the widest case---so the conclusions are unchanged (Supplementary
+Table~\ref{tab:bootse}).}
+
+As consistency checks we report two single-model estimators of the same estimand:
+\textbf{propensity-score matching} (1:1 nearest-neighbour matching on $\hat{e}$, \textit{with}
+replacement, with bias adjustment~\cite{abadie2006large,sekhon2011multivariate}---the
+replacement choice matters for the sensitivity analysis, see Supplementary Material S3) and
+\textbf{ordinary least squares} ($Y \sim T + X$). Agreement among AIPW, PSM, and OLS indicates
+robustness to specification, distinct from robustness to unobserved confounding
+(Section~\ref{sec:methodology}.5). We assess positivity and balance through covariate overlap,
+effective sample sizes, and post-weighting and post-matching standardised mean differences,
+targeting $|\mathrm{SMD}| < 0.1$ for every covariate (Supplementary
+Tables~\ref{tab:balance} and~\ref{tab:weightdiag}).
+
+\subsection{Correction for exam-completion selection}
+
+The analytic sample contains only candidates present for all exam components, an income-graded
+selection (Section~\ref{sec:data}) that is post-treatment and so cannot simply be
+ignored~\cite{hernan2004structural}. On the full registrant population of the five
+municipalities---reconstructed from the raw microdata without the presence filter---we fit a
+logistic model of completion on the registration covariates
+$Z_i = (X_i, \text{income per capita}_i, \text{household size}_i)$: a strictly larger set than
+the causal adjustment vector $X_i$, since the selection model may (and should) condition on the
+continuous treatment-defining variable itself. We form \textbf{stabilised
+inverse-probability-of-completion weights}, $\hat{w}^{\,sel}_i = \Pr(S=1) / \hat{\Pr}(S=1 \mid Z_i)$.
+These reweight the analytic sample toward the registrant population on observables. In the
+selection-corrected estimates we multiply the treatment weights above by $\hat{w}^{\,sel}$,
+stacking the two weighting schemes.
+
+\subsection{Mediation: does income operate through material resources?}
+
+To ask \textit{how} income raises scores, we decompose its total effect into an indirect path
+through household material resources and a direct path through everything else, using the
+causal-mediation framework of~\cite{imai2010general}. The mediator is a count of household
+durable goods---the most direct proxy the questionnaire offers for the ``purchasing-power''
+channel. Its temporal status deserves candour: durable goods are a \textit{stock}, accumulated
+substantially out of past income, so treating the count as strictly downstream of current
+relative income is an approximation. To the extent the stock instead proxies longer-run family
+wealth, it behaves partly as a pre-treatment background variable, and the estimated indirect
+path overstates the channel through which \textit{current} income buys resources---a
+conservative direction for our conclusion, which turns on that channel being small
+(Section~\ref{sec:results}). We fit a mediator model $M \sim T + X$ and an outcome model
+$Y \sim T + M + X$, with parental education among the confounders $X$ in \textit{both}, and
+estimate the average causal mediated effect (ACME) and average direct effect (ADE) by
+nonparametric bootstrap (2{,}000 resamples, percentile intervals); the models are fitted
+unweighted, so the total effect decomposed is the OLS benchmark of
+Table~\ref{tab:maineffect}. Identification additionally
+requires \textbf{sequential ignorability}---no unobserved confounding of the mediator--outcome
+relationship given $T$ and $X$~\cite{imai2010general}---the analysis's strongest assumption,
+which we stress-test with the mediation sensitivity parameter
+$\rho$~\cite{imai2013identification} (Supplementary Table~\ref{tab:medsens}).
+
+\subsection{Sensitivity to unobserved confounding}
+
+Because unconfoundedness is untestable, we quantify how far it can fail before our conclusions
+do, using formal sensitivity analysis based on partial $R^2$~\cite{cinelli2020making}. For each
+site we report the \textbf{robustness value} $RV(q)$---the strength, in partial $R^2$ with
+\textit{both} treatment and outcome, that an unobserved confounder must have to shift the
+estimate by a fraction $q$---and we \textbf{benchmark} that strength against the strongest
+observed confounder, parental education, asking what a confounder ``$k$ times as strong'' as
+parental education would do to the estimate. This benchmarking is the analysis's honest core: it
+expresses an abstract threat in the units of a covariate we can see.
+
+We adopt this approach in place of Rosenbaum bounds, which our design cannot support. Rosenbaum's
+sensitivity test assumes \textit{independent matched pairs}~\cite{rosenbaum2002observational};
+obtaining them requires matching without replacement, which in these data destroys covariate
+balance (post-match $|\mathrm{SMD}|$ up to 1.0), while the with-replacement matching that
+preserves balance reuses control units across pairs and violates the independence the test
+requires. The two requirements cannot be met at once here. The partial-$R^2$ approach operates
+directly on a fitted outcome regression---the OLS benchmark of
+Table~\ref{tab:maineffect}, which tracks the primary AIPW estimate within about two points in
+every city---and needs no matched pairs (see Supplementary Material).
+
+\subsection{Software and reproducibility}
+
+Data preparation uses Python (DuckDB, pandas, scikit-learn); causal estimation uses R
+(\texttt{WeightIt}, \texttt{marginaleffects}, \texttt{Matching}, \texttt{cobalt},
+\texttt{mediation}, \texttt{sensemakr}). All analyses fix the random seed and are scripted
+end-to-end; code and derived datasets are available in the project repository---a deliberate
+stance given the reproducibility concerns motivating the study (Section~\ref{sec:introduction}).

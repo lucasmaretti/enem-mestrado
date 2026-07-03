@@ -1,1 +1,207 @@
 \section{Results}\label{sec:results}
+
+The section follows the climb from association to intervention to mechanism to fragility.
+
+\subsection{Association: predictive dominance and the raw gap}
+
+We begin where a predictive reading does. In a gradient-boosted classifier of high performance,
+household income per capita is the single strongest feature, with a gain of 0.33---roughly 2.6
+times that of the next predictor (self-declared race, 0.13), ahead of parental education (0.13)
+and school type (0.11) (Figure~\ref{fig:predcausal}A; full model in Supplementary
+Table~\ref{tab:ml}). Descriptively, the same dominance appears as a steep gradient: nationally,
+mean scores rise monotonically across the income distribution, with the extreme brackets
+separated by roughly 166 points. Within our five municipalities---where the comparison holds
+local context fixed---the unadjusted gap between above- and below-median households is 56 to 72
+points, or 0.60 to 0.72 of a within-city standard deviation (Table~\ref{tab:samples}). This is
+the rung-one association the rest of the section sets out to interpret.
+
+\subsection{Intervention: the causal effect of relative income}
+
+Adjusting for pre-treatment confounders deflates the gap by roughly half. Our primary estimator,
+doubly robust AIPW, puts the effect of above-median income at \textbf{0.33 to 0.39 within-city
+standard deviations}---about 32 to 36 points---and it is strikingly consistent across five
+economically and regionally diverse municipalities (Table~\ref{tab:maineffect}). The estimate
+does not depend on the estimator: propensity-score matching and ordinary least squares return
+materially the same magnitude (PSM 33.7--39.7; OLS 33.7--36.2), so the agreement is evidence of
+robustness to specification rather than of any single modelling choice.
+
+\begin{table}[ht]
+    \centering
+    \caption{Causal effect of above-median household income on ENEM score (points). AIPW
+    (primary) uses the treatment weights only; AIPW + selection additionally multiplies in the
+    inverse-probability-of-completion weight of Section~\ref{sec:methodology}.3, so the two
+    columns bracket the role of differential exam completion. Standard errors are
+    heteroskedasticity-robust (HC3). SD = AIPW estimate divided by the within-city score
+    standard deviation. PSM = 1:1 nearest-neighbour matching with replacement and bias
+    adjustment; OLS = unweighted covariate-adjusted regression.}
+    \label{tab:maineffect}
+    \begin{tabular}{lcrcrr}
+        \hline
+        Municipality & AIPW (primary) [95\% CI] & SD & AIPW + sel. [95\% CI] & PSM & OLS \\
+        \hline
+        Jundiaí (SP)    & 32.4 [23.3, 41.5] & 0.37 & 30.6 [19.9, 41.3] & 37.5 & 33.7 \\
+        Londrina (PR)   & 34.3 [28.5, 40.0] & 0.38 & 31.5 [24.5, 38.4] & 33.7 & 36.2 \\
+        Caruaru (PE)    & 35.6 [30.7, 40.5] & 0.39 & 35.4 [30.4, 40.4] & 39.7 & 35.2 \\
+        Sobral (CE)     & 34.7 [28.0, 41.4] & 0.33 & 34.7 [27.8, 41.5] & 39.7 & 35.5 \\
+        Imperatriz (MA) & 35.0 [30.2, 39.7] & 0.37 & 33.8 [29.0, 38.7] & 36.3 & 35.6 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{figures/pred_vs_causal.png}
+    \caption{Predictive dominance versus causal modesty. \textbf{(A)} Household income per capita
+    is the strongest predictor of ENEM performance in a gradient-boosted model (XGBoost gain;
+    Supplementary Table~\ref{tab:ml}). \textbf{(B)} The same variable's causal footprint is
+    modest: the raw within-municipality gap between above- and below-median households (0.60--0.72
+    SD) roughly halves after adjustment for pre-treatment confounders, to a consistent
+    $\approx$\,0.37 SD across five heterogeneous municipalities. Predictive rank does not translate
+    into causal magnitude.}
+    \label{fig:predcausal}
+\end{figure}
+
+Two checks support reading these as adjusted effects of relative income rather than artifacts
+of a single modelling choice. First, the weighting diagnostics (Supplementary
+Table~\ref{tab:weightdiag}). In three of the five cities the propensity weighting brings every
+covariate below an absolute standardised mean difference of 0.05. In Jundiaí and Londrina,
+however, residual imbalance persists on parental education after weighting ($|\mathrm{SMD}|$ of
+0.46 and 0.22)---precisely the sites where its raw imbalance exceeds one standard deviation, and
+a fact we report rather than smooth over. Three observations contain it: the doubly robust
+construction does not rely on the weights alone, since the interacted outcome regression adjusts
+for the same covariates; re-estimating with entropy-balancing weights, which equalise covariate
+means \textit{exactly} by construction, moves no estimate by more than about one
+point (Supplementary Table~\ref{tab:weightdiag}); and the matching estimator, whose post-match
+balance does satisfy $|\mathrm{SMD}| < 0.1$ everywhere (Supplementary Table~\ref{tab:balance}),
+agrees, as does OLS. Second, correcting for the income-graded exam-completion selection
+documented in Section~\ref{sec:data} moves the estimates by at most about three points
+(Table~\ref{tab:maineffect}), so differential attrition does not drive the result. A robustness
+check that adds household size to the adjustment set---it enters the treatment definition as the
+per-capita denominator, and the completion model, but is not obviously pre-treatment---leaves
+the Southern estimates essentially unchanged and, if anything, \textit{raises} the Northeastern
+ones by 4--5 points (Supplementary Table~\ref{tab:hhrobust}); nowhere does it shrink the effect.
+Across all five sites, roughly half of the within-municipality gap survives adjustment, settling
+at $\approx$\,0.37 SD (Figure~\ref{fig:predcausal}B).
+
+\subsection{Mechanism: income does not run through material resources}
+
+If income raised scores mainly by buying things---books, devices, a quiet room---then a downstream
+measure of household material resources should absorb much of its effect. It does not. Decomposing
+the total effect through household assets via causal mediation analysis~\cite{imai2010general}
+leaves the effect overwhelmingly \textbf{direct} (Table~\ref{tab:mediation}, Figure~\ref{fig:mechanism}):
+the average causal mediated effect (ACME) is small---2 to 7 points---and the mediated share ranges
+from 6\% to 21\%, with a median near 11\%. The decomposition is fitted on the unweighted
+regression models of Section~\ref{sec:methodology}.4, so the total effect it splits is the OLS
+estimate---the ``Total'' column of Table~\ref{tab:mediation} matches the OLS column of
+Table~\ref{tab:maineffect}---which tracks the primary AIPW estimate within about two points in
+every city. The mediated proportion is largest in Caruaru (21\%) and smallest in the
+higher-income Southern and Southeastern sites (6--8\%); it is \textit{not} largest where one
+might narratively expect. Every ACME confidence interval excludes zero, but the channel is not
+robust: stress-testing sequential ignorability with the sensitivity parameter $\rho$ shows that
+a residual mediator--outcome correlation of only 0.05--0.10 would drive the ACME to zero in
+every city (Supplementary Table~\ref{tab:medsens}). Unobserved factors that raise both a
+household's assets and its student's score---longer-run family wealth being the obvious
+candidate---would inflate the measured ACME, so the true material share is, if anything, smaller
+than Table~\ref{tab:mediation} reports. Between roughly \textbf{79\% and 94\% of the effect
+bypasses the measured assets}, operating through channels the durable-goods count does not
+capture---which include non-material transmission, but also purchased educational inputs the
+mediator misses (Section~\ref{sec:discussion}).
+
+One caveat deserves emphasis: what this decomposition identifies is the channel through
+\textit{measured durable goods}, not ``the material channel'' in general, and two known
+distortions pull its estimate in opposite directions. On one side, the mediator is a single,
+coarse proxy, and under classical measurement error the attenuation would make the true
+durable-goods share somewhat larger than measured. On the other, durable goods are a
+\textit{stock}, accumulated substantially out of past income; to the extent the count proxies
+longer-run family wealth rather than what current income buys, and to the extent
+mediator--outcome confounding operates (the $\rho$ analysis above), the measured share
+\textit{overstates} the current-income material channel. We therefore do not read
+Table~\ref{tab:mediation} as a bound in either direction, but as the share transmitted through
+the one material pathway we can observe. Crucially, the mediator also omits purchased
+educational services---private schooling, tutoring, preparatory courses, transport---so the
+large direct effect is \textit{unmeasured}, not automatically non-material. The interpretive
+weight of the mechanism finding accordingly rests on the evidence jointly: a small measured
+material share here, \textit{and} the sensitivity to family-background confounding established
+next (Section~\ref{sec:results}.4), which is quantified without reference to the mediator.
+
+\begin{table}[ht]
+    \centering
+    \caption{Causal mediation of the income effect through household material resources. Mediator =
+    household durable goods, a post-treatment resource measure. Parental education enters as a
+    pre-treatment confounder in both the mediator and outcome models. 95\% percentile-bootstrap CIs
+    (2{,}000 resamples).}
+    \label{tab:mediation}
+    \begin{tabular}{lcccr}
+        \hline
+        Municipality & ACME (indirect) & ADE (direct) & Total & Prop. mediated \\
+        \hline
+        Jundiaí (SP)    & 2.5 [0.6, 4.4] & 31.2 [24.9, 37.6] & 33.7 &  8\% [2, 14] \\
+        Londrina (PR)   & 2.2 [0.9, 3.5] & 34.0 [28.8, 39.3] & 36.2 &  6\% [2, 10] \\
+        Caruaru (PE)    & 7.3 [5.6, 9.0] & 27.9 [22.9, 32.9] & 35.2 & 21\% [16, 27] \\
+        Sobral (CE)     & 3.9 [2.0, 5.7] & 31.6 [25.3, 37.9] & 35.5 & 11\% [6, 17] \\
+        Imperatriz (MA) & 4.7 [3.4, 6.1] & 31.0 [26.5, 35.7] & 35.6 & 13\% [9, 17] \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/mechanism.png}
+    \caption{The income effect is almost entirely direct. Stacked decomposition of the total causal
+    effect (points) into a direct path (not through household assets) and an indirect path mediated
+    by material assets, by municipality. Material resources carry at most a fifth of the effect.}
+    \label{fig:mechanism}
+\end{figure}
+
+\subsection{Sensitivity: fragility to family-background confounding}
+
+The surviving effect rests on unconfoundedness, which we do not assume but probe. Formal
+sensitivity analysis~\cite{cinelli2020making} shows the estimate is \textbf{not robust} to
+plausible unobserved confounding. The partial-$R^2$ machinery attaches to a fitted regression,
+so the analysis is conducted on the OLS benchmark of Table~\ref{tab:maineffect}; because OLS
+tracks the primary AIPW estimate within about two points in every city, we read its robustness
+values as informative about the primary result, while noting they are not formally derived from
+the AIPW estimator. The robustness value is tight across sites: a confounder
+explaining about \textbf{15.5\% to 17.5\%} of the residual variation in \textit{both} treatment
+and outcome would be sufficient to drive the effect to zero (Table~\ref{tab:sensitivity}).
+Benchmarked against the strongest observed confounder, parental education, that threshold is within
+reach: an unobserved confounder \textit{as strong as parental education} (1$\times$) brings the
+adjusted effect to roughly zero or negative in most municipalities---Jundiaí ($-2.1$), Londrina
+($-0.7$), and Sobral ($-11.4$)---is borderline in Caruaru ($+5.0$, CI touching zero), and survives
+only in Imperatriz ($+13.1$). The fragility is therefore real and, in three of five sites, decisive.
+
+\begin{table}[ht]
+    \centering
+    \caption{Sensitivity to unobserved confounding (outcome OLS). $RV(q=1)$ = strength a confounder
+    needs (partial $R^2$ with treatment and outcome) to reduce the estimate to zero;
+    $RV(q=1,\alpha{=}.05)$ = strength needed to render it statistically insignificant.}
+    \label{tab:sensitivity}
+    \begin{tabular}{lrrrc}
+        \hline
+        Municipality & Estimate & $RV(q{=}1)$ & $RV(\alpha{=}.05)$ & Adjusted @ 1$\times$ par.\ educ. \\
+        \hline
+        Jundiaí (SP)    & 33.7 & 16.9\% & 14.2\% & $-2.1$ [$-8.5$, 4.4] \\
+        Londrina (PR)   & 36.2 & 17.5\% & 15.3\% & $-0.7$ [$-6.1$, 4.7] \\
+        Caruaru (PE)    & 35.2 & 17.3\% & 15.2\% & $5.0$ [$-0.0$, 9.9] \\
+        Sobral (CE)     & 35.5 & 15.5\% & 13.0\% & $-11.4$ [$-17.8$, $-5.0$] \\
+        Imperatriz (MA) & 35.6 & 17.5\% & 15.5\% & $13.1$ [8.5, 17.7] \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\paragraph{The ability objection, formally}
+The confounder most often raised against income--achievement estimates is innate ability. Here a
+distinction matters that the objection usually elides. If ``ability'' means the student's
+\textit{residual} ability---the child-specific component left after conditioning on parental
+education and the other covariates---then its two margins are plausibly asymmetric: it explains
+a substantial share of \textit{score} variation but little of whether the \textit{household}
+sits above or below its community's income median, since a teenager's own ability does not
+determine the family's economic position. On that reading, which we advance as an argued
+assumption rather than an established fact, its confounding strength is bounded below that of
+parental education, and the 1$\times$ benchmark above is conservative as a proxy for it. If
+instead ``ability'' means the inherited, family-level cognitive endowment---parental ability
+transmitted to children \textit{and} reflected in household income---then it is not a separate
+objection at all: it is a component of exactly the family-background confounding whose
+consequences Table~\ref{tab:sensitivity} quantifies, partially proxied by the parental-education
+benchmark itself. Either way the conclusion stands: it is broad family background, not
+child-specific ability, against which the estimate is fragile.

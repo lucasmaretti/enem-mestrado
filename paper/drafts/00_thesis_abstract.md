@@ -40,6 +40,7 @@ unequal settings.
 - Efeito ajustado (AIPW): ~32–36 pts (~0,37 DP); 5 cidades; AIPW≈PSM≈OLS.
 - Deflação dentro da cidade: gap bruto acima/abaixo mediana 56–72 pts → ~35 (~metade sobrevive).
 - Gap bruto nacional extremos: ~166 pts (motivação descritiva, contraste distinto).
-- Mediação por bens: ~6–21% (mediano ~10%); efeito ~85–90% direto.
-- sensemakr: RV(q=1) ~15–17%; confundidor 1× educ_pais → efeito ~0.
-- Robusto a seleção: IPW de completude move o efeito ≤2 pts.
+- Mediação por bens: ~6–21% (mediano ~11%); efeito ~79–94% direto.
+- sensemakr: RV(q=1) ~15,5–17,5%; confundidor 1× educ_pais → efeito ~0 na MAIORIA (3/5:
+  Jundiaí, Londrina, Sobral); borderline Caruaru; sobrevive em Imperatriz (+13).
+- Robusto a seleção: IPW de completude move o efeito ≤~3 pts (máx Londrina ~2,8).

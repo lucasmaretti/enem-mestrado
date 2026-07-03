@@ -1,3 +1,256 @@
 \appendix
 
-\section{Appendix}\label{sec:appendix}
+\section*{Supplementary Material}\label{sec:appendix}
+
+%%% ----------------------------------------------------------------
+\subsection*{Table S1: Machine-learning models and predictive importance}
+%%% ----------------------------------------------------------------
+
+Table~\ref{tab:ml} summarises the predictive performance of four machine-learning models trained
+to classify ENEM candidates as high-scorers (composite score $>650$ points, corresponding to
+competitive admission to federal universities). The Area Under the Precision--Recall Curve (AUPRC)
+was chosen as the primary metric due to the class imbalance in the target variable (13\% positive
+class). Table~\ref{tab:importance} reports the gain-based feature importance of the best model
+(XGBoost), the source of the predictive-dominance claim in Section~\ref{sec:results}: household
+income per capita dominates, at roughly 2.6 times the next feature.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Predictive model comparison for ENEM score classification (score $> 650$ points).}
+\label{tab:ml}
+\begin{tabular}{lc}
+\hline
+\textbf{Model} & \textbf{AUPRC} \\
+\hline
+Logistic Regression  & 0.380 \\
+Random Forest        & 0.411 \\
+LightGBM             & 0.428 \\
+XGBoost              & \textbf{0.496} \\
+\hline
+\end{tabular}
+\par\smallskip
+{\footnotesize
+AUPRC = Area Under the Precision--Recall Curve. Target: ENEM composite score $> 650$ points. Class
+balance: 13\% positive. Models trained on $\approx$1.7~million observations (80\% split) and
+evaluated on $\approx$0.4~million held out.
+}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{XGBoost feature importance (gain), top five features.}
+\label{tab:importance}
+\begin{tabular}{lc}
+\hline
+\textbf{Feature} & \textbf{Importance (gain)} \\
+\hline
+Household income (per capita) & \textbf{0.334} \\
+Race: white                   & 0.132 \\
+Parental education            & 0.126 \\
+School type                   & 0.105 \\
+Technological infrastructure  & 0.045 \\
+\hline
+\end{tabular}
+\end{table}
+
+%%% ----------------------------------------------------------------
+\subsection*{Table S2: Covariate balance for the matching consistency check}
+%%% ----------------------------------------------------------------
+
+Table~\ref{tab:balance} reports the standardised mean differences (SMD) for all covariates before
+and after propensity-score matching (1:1 nearest neighbour, \textit{with} replacement, as in the
+main analysis), across the five municipalities. PSM serves as a consistency check on the primary
+AIPW estimator (Section~\ref{sec:methodology}). All post-matching SMDs satisfy the
+$|\mathrm{SMD}|<0.1$ criterion (maximum 0.097), the largest residual imbalance being on the age
+bracket in Sobral. The balance diagnostics of the AIPW \textit{weighting} itself are reported
+separately in Table~\ref{tab:weightdiag}, where---unlike the matching---the GLM weights leave
+residual imbalance on parental education in two sites.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Standardised mean differences (SMD) before and after PSM, by city and covariate.}
+\label{tab:balance}
+\begin{tabular}{lcccccccccc}
+\hline
+ & \multicolumn{2}{c}{\textbf{Jundiaí}} & \multicolumn{2}{c}{\textbf{Londrina}} &
+   \multicolumn{2}{c}{\textbf{Caruaru}} & \multicolumn{2}{c}{\textbf{Sobral}} &
+   \multicolumn{2}{c}{\textbf{Imperatriz}} \\
+\textbf{Covariate} & Pre & Post & Pre & Post & Pre & Post & Pre & Post & Pre & Post \\
+\hline
+Age bracket         & 0.290 & 0.043 & 0.301 & 0.026 & 0.075 & 0.017 & 0.186 & 0.097 & 0.020 & 0.002 \\
+Sex (male)          & 0.064 & 0.023 & 0.076 & 0.020 & 0.031 & 0.001 & 0.033 & 0.003 & 0.102 & 0.007 \\
+Race: Asian         & 0.009 & 0.009 & 0.029 & 0.007 & 0.002 & 0.001 & 0.008 & 0.002 & 0.009 & 0.005 \\
+Race: Indigenous    & 0.000 & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 & 0.003 & 0.002 \\
+Race: Not reported  & 0.004 & 0.002 & 0.000 & 0.002 & 0.000 & 0.002 & 0.014 & 0.001 & 0.002 & 0.001 \\
+Race: Mixed (parda) & 0.141 & 0.013 & 0.143 & 0.013 & 0.084 & 0.009 & 0.122 & 0.019 & 0.097 & 0.009 \\
+Race: Black         & 0.052 & 0.006 & 0.052 & 0.004 & 0.036 & 0.016 & 0.046 & 0.001 & 0.025 & 0.002 \\
+Parental education  & 1.178 & 0.023 & 1.134 & 0.014 & 0.851 & 0.003 & 0.965 & 0.056 & 0.713 & 0.004 \\
+\hline
+\end{tabular}
+\par\smallskip
+{\footnotesize
+SMD $= |\bar{X}_{\text{treated}} - \bar{X}_{\text{control}}| \,/\, \text{pooled SD}$. All
+post-matching SMDs $< 0.10$. PSM (consistency check): 1:1 nearest-neighbour matching with
+replacement, bias-adjusted, ATE estimand. Reference category for race: white. Parental
+education: ordinal 0--5 scale.
+}
+\end{table}
+
+%%% ----------------------------------------------------------------
+\subsection*{S3: Rosenbaum bounds and why they are not used as primary}
+%%% ----------------------------------------------------------------
+
+For completeness we note the fate of Rosenbaum sensitivity bounds, the more familiar tool in this
+literature. Their signed-rank test assumes independent matched pairs, which requires matching
+\textit{without} replacement. In these data, without-replacement matching destroys covariate
+balance, with post-match $|\mathrm{SMD}|$ reaching up to 1.0---an order of magnitude above the 0.1
+threshold---so the resulting $\Gamma$ values are computed on an unbalanced design and are not
+interpretable. With-replacement matching restores balance but reuses control units across pairs,
+violating the pair-independence the test requires. Because the two requirements cannot be satisfied
+simultaneously here, we rely instead on the partial-$R^2$ sensitivity analysis of
+Section~\ref{sec:results}, which operates on the outcome regression and needs no matched pairs.
+
+%%% ----------------------------------------------------------------
+\subsection*{Table S4: AIPW standard errors --- analytic (HC3) versus two-stage bootstrap}
+%%% ----------------------------------------------------------------
+
+The HC3 standard errors of the primary AIPW estimator treat the estimated propensity weights as
+fixed (Section~\ref{sec:methodology}). To verify that ignoring first-stage estimation does not
+understate uncertainty, Table~\ref{tab:bootse} compares them with a two-stage nonparametric
+bootstrap (1{,}000 resamples) that re-estimates both the weighting model and the weighted outcome
+model on each resample. The two sets of standard errors agree to within 0.2 points in every city,
+and the bootstrap interval is in fact narrower in the widest case (Jundiaí), confirming the HC3
+errors are not anticonservative here.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{AIPW point estimate and 95\% confidence intervals: analytic HC3 versus two-stage
+bootstrap (1{,}000 resamples re-estimating both stages).}
+\label{tab:bootse}
+\begin{tabular}{lccccc}
+\hline
+Municipality & Estimate & SE (HC3) & SE (bootstrap) & 95\% CI (HC3) & 95\% CI (bootstrap) \\
+\hline
+Jundiaí (SP)    & 32.4 & 4.66 & 4.46 & [23.3, 41.5] & [23.8, 41.5] \\
+Londrina (PR)   & 34.3 & 2.93 & 2.81 & [28.5, 40.0] & [28.9, 39.8] \\
+Caruaru (PE)    & 35.6 & 2.50 & 2.39 & [30.7, 40.5] & [30.8, 40.2] \\
+Sobral (CE)     & 34.7 & 3.40 & 3.45 & [28.0, 41.4] & [28.2, 41.5] \\
+Imperatriz (MA) & 35.0 & 2.41 & 2.47 & [30.2, 39.7] & [30.1, 39.9] \\
+\hline
+\end{tabular}
+\end{table}
+
+%%% ----------------------------------------------------------------
+\subsection*{Table S5: Weighting diagnostics --- balance, effective sample size, overlap, and
+entropy-balancing check}
+%%% ----------------------------------------------------------------
+
+Table~\ref{tab:weightdiag} reports the numerical diagnostics of the primary AIPW weighting
+invoked in Section~\ref{sec:results}. In Caruaru, Sobral, and Imperatriz the GLM propensity
+weights bring every covariate below $|\mathrm{SMD}| = 0.05$. In Jundiaí and Londrina they do
+not: residual imbalance persists on parental education (0.46 and 0.22), the covariate whose raw
+imbalance is largest ($>1$~SD, Table~\ref{tab:balance}), and the effective sample size of the
+treated group in Jundiaí shrinks markedly, reflecting extreme weights where overlap thins. Two
+safeguards address this. First, the doubly robust construction: the interacted outcome
+regression adjusts for the same covariates, so the estimate does not rest on the weights alone.
+Second, re-estimating each city with \textbf{entropy-balancing} weights---which equalise
+covariate means between arms \textit{exactly} by construction ($\max|\mathrm{SMD}| = 0$) and
+yield healthier effective sample sizes---changes no estimate by more than about one point
+(final column), leaving all conclusions intact.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Diagnostics of the AIPW treatment weighting (GLM propensity model), and the AIPW
+estimate under entropy-balancing weights.}
+\label{tab:weightdiag}
+\begin{tabular}{lcccccc}
+\hline
+ & \multicolumn{2}{c}{\textbf{N (C/T)}} & \textbf{ESS (C/T)} & \textbf{PS range} &
+ \textbf{max $|\mathrm{SMD}|$} & \textbf{AIPW, ebal [95\% CI]} \\
+\hline
+Jundiaí (SP)    & 2001 & 1756 & 1454\,/\,384  & [0.011, 0.926] & 0.459 & 32.8 [26.4, 39.1] \\
+Londrina (PR)   & 2877 & 2608 & 2121\,/\,1054 & [0.026, 0.911] & 0.216 & 35.2 [30.0, 40.4] \\
+Caruaru (PE)    & 3061 & 2853 & 2384\,/\,2117 & [0.072, 0.963] & 0.035 & 35.3 [30.5, 40.1] \\
+Sobral (CE)     & 2532 & 2041 & 1924\,/\,1174 & [0.050, 0.981] & 0.047 & 35.5 [29.2, 41.7] \\
+Imperatriz (MA) & 3387 & 2996 & 2848\,/\,2270 & [0.064, 0.924] & 0.025 & 35.4 [30.8, 40.0] \\
+\hline
+\end{tabular}
+\par\smallskip
+{\footnotesize
+C/T = control/treated. ESS = Kish effective sample size under the GLM weights. PS range =
+min--max of the estimated propensity score. max $|\mathrm{SMD}|$ = largest post-weighting
+absolute standardised mean difference across covariates (GLM weights); the maximum is on
+parental education in Jundiaí, Londrina, and Imperatriz, and on the age bracket in Caruaru and
+Sobral. Entropy balancing achieves $\max|\mathrm{SMD}| = 0$ by construction, with ESS (C/T) of
+1513/1105, 2145/1804, 2368/2346, 1902/1507, and 2876/2516 respectively.
+}
+\end{table}
+
+%%% ----------------------------------------------------------------
+\subsection*{Table S6: Robustness of the main effect to adding household size}
+%%% ----------------------------------------------------------------
+
+Household size occupies an ambiguous position in the design: it enters the treatment definition
+(as the denominator of income per capita) and the completion model, but not the primary
+adjustment set, whose covariates are restricted to unambiguously pre-treatment characteristics.
+Table~\ref{tab:hhrobust} re-estimates the AIPW effect with household size added to both the
+propensity and outcome models. The Southern estimates are essentially unchanged; the
+Northeastern ones \textit{rise} by 4--5 points. Nowhere does the adjustment shrink the effect,
+so its exclusion from the primary specification is, if anything, conservative.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{AIPW estimate with and without household size in the adjustment set.}
+\label{tab:hhrobust}
+\begin{tabular}{lcc}
+\hline
+Municipality & AIPW (primary) [95\% CI] & AIPW + household size [95\% CI] \\
+\hline
+Jundiaí (SP)    & 32.4 [23.3, 41.5] & 33.4 [21.7, 45.0] \\
+Londrina (PR)   & 34.3 [28.5, 40.0] & 33.8 [27.3, 40.3] \\
+Caruaru (PE)    & 35.6 [30.7, 40.5] & 40.5 [34.4, 46.6] \\
+Sobral (CE)     & 34.7 [28.0, 41.4] & 38.7 [27.7, 49.6] \\
+Imperatriz (MA) & 35.0 [30.2, 39.7] & 40.0 [34.6, 45.4] \\
+\hline
+\end{tabular}
+\end{table}
+
+%%% ----------------------------------------------------------------
+\subsection*{Table S7: Sensitivity of the mediation analysis to sequential ignorability}
+%%% ----------------------------------------------------------------
+
+The mediation decomposition of Section~\ref{sec:results} assumes sequential ignorability: no
+unobserved confounding of the mediator--outcome relationship given treatment and covariates.
+Table~\ref{tab:medsens} reports the stress test of that assumption promised in
+Section~\ref{sec:methodology}, using the sensitivity parameter $\rho$ of
+\cite{imai2013identification}---the correlation between the residuals of the mediator and
+outcome models, zero under the assumption. The critical values are small everywhere: a residual
+correlation of at most 0.05--0.10 suffices to drive the ACME to zero. The already-small material
+channel is therefore itself fragile, and since plausible violations (unobserved family wealth
+raising both assets and scores) inflate the measured ACME, the true durable-goods channel is,
+if anything, smaller than reported in the main text.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Mediation sensitivity: critical residual correlation $\rho$ at which the ACME reaches
+zero (grid step 0.05).}
+\label{tab:medsens}
+\begin{tabular}{lcc}
+\hline
+Municipality & ACME (points) & Critical $\rho$ \\
+\hline
+Jundiaí (SP)    & 2.5 & 0.05 \\
+Londrina (PR)   & 2.2 & $<0.05$ \\
+Caruaru (PE)    & 7.3 & 0.10 \\
+Sobral (CE)     & 3.9 & 0.05 \\
+Imperatriz (MA) & 4.7 & 0.05 \\
+\hline
+\end{tabular}
+\end{table}

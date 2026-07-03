@@ -112,11 +112,23 @@ def construir_features(df):
 
 
 def diagnostico_completude(feat):
-    """Taxa de completude por cidade × quintil de renda per capita."""
+    """Taxa de completude por cidade × quintil LOCAL de renda per capita.
+
+    Quintis calculados DENTRO de cada município (não no pool), como o rótulo
+    da tabela do paper afirma. Empates de renda são desfeitos por ordem
+    (rank method="first") para garantir grupos locais de tamanho igual —
+    assim a taxa geral da cidade é a média simples dos cinco quintis.
+    """
     d = feat.dropna(subset=["renda_per_capita"]).copy()
-    d["quintil_renda"] = pd.qcut(d["renda_per_capita"], 5,
-                                 labels=["Q1", "Q2", "Q3", "Q4", "Q5"],
-                                 duplicates="drop")
+    d["quintil_renda"] = (
+        d.groupby("municipio", group_keys=False)["renda_per_capita"]
+         .apply(lambda s: pd.qcut(s.rank(method="first"), 5,
+                                  labels=["Q1", "Q2", "Q3", "Q4", "Q5"]))
+    )
+    # Self-check: quintis locais equilibrados (±1) e coerentes com a média.
+    tam = d.groupby(["municipio", "quintil_renda"], observed=True).size()
+    assert (tam.groupby("municipio").max() - tam.groupby("municipio").min() <= 1).all(), \
+        "quintis locais desequilibrados"
     tabela = (d.groupby(["municipio", "quintil_renda"], observed=True)["completou"]
                 .mean().mul(100).round(1).unstack())
     geral = d.groupby("municipio")["completou"].mean().mul(100).round(1)
@@ -130,7 +142,7 @@ def diagnostico_completude(feat):
                 cmap="RdYlGn", vmin=40, vmax=90, cbar_kws={"label": "% completude"})
     plt.title("Taxa de completude por cidade × quintil de renda per capita")
     plt.ylabel("Município")
-    plt.xlabel("Quintil de renda per capita (inscritos)")
+    plt.xlabel("Quintil local de renda per capita (inscritos)")
     plt.tight_layout()
     plt.savefig(OUTPUT_DIR / "selecao_completude.png", dpi=150)
     plt.close()

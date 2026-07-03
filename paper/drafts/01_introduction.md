@@ -38,6 +38,41 @@ performance, but *how much* of the association is causal, *through what channels
 operates, and *how robust* that causal interpretation is to the confounders an
 observational design cannot rule out.
 
+Answering the rung-two question from observational data, however, demands an
+assumption that no quantity of data can verify. Identifying a causal effect by
+covariate adjustment presumes *unconfoundedness*—that the variables we condition on
+capture every common cause of income and achievement—and in a domain shaped by
+ability, expectations, and family background, that presumption is rarely fully
+credible and never directly testable [CIT: ignorability / unconfoundedness; Imbens &
+Rubin, 2015]. We therefore decline to rest our conclusions on it. Alongside each
+point estimate we report a formal sensitivity analysis that asks not *whether*
+unobserved confounding is present, but *how strong* it would have to be to overturn
+the result, benchmarked against the strength of the confounders we do observe [CIT:
+Cinelli & Hazlett, 2020]. The stance is deliberate, because the judgment that
+ultimately licenses a causal claim is substantive rather than statistical. As Cinelli
+remarks, "statistics itself cannot answer this question for us—expert knowledge needs
+to come in; our job as statisticians is to help elicit the proper expert knowledge to
+make this judgement" [CIT: Cinelli, palestra—confirmar registo citável; cf. Cinelli &
+Hazlett, 2020]. Our aim is to lay the evidence out so that such judgment can be
+brought to bear, with the fragility of the causal claim made explicit rather than
+hidden.
+
+That this question can be posed empirically at all owes much to INEP's release of the
+ENEM microdata, an unusually rich public evidence base for studying Brazilian
+education—the kind of resource that lets schooling networks, researchers, and
+managers ground policy in evidence rather than assumption [CIT: Lemann Foundation;
+INEP microdata]. That base is, however, becoming harder to use: a recent assessment
+finds that tightening restrictions on educational microdata discourage researchers,
+compromise the reproducibility of published findings, and erode the data-science
+training that had relied on INEP's files [CIT: OK Brasil, 2026, *Microdados
+Educacionais — Sumário Executivo*]. The conjunction is exactly the one to worry
+about—a high-stakes policy domain studied, increasingly, with incomplete data and
+without the causal tools the questions require, where a confidently mismeasured
+effect can misdirect scarce resources. We take that concern as motivation rather than
+subject: what follows is a fully reproducible causal analysis of an open—if newly
+constrained—dataset, on a question where the distance between predictive and causal
+evidence carries direct weight for policy.
+
 We address these questions with ENEM 2023 microdata for five municipalities chosen
 to span Brazil's regional and income range, from Imperatriz (Maranhão) to Jundiaí
 (São Paulo). Within each municipality we define treatment as household income per
@@ -53,20 +88,20 @@ via causal mediation analysis [CIT: Imai, Keele & Tingley, 2010]. Crucially, and
 unlike treatments of these data that condition on parental education as if it were a
 channel, we treat parental education as a pre-treatment *confounder*: a parent's
 schooling is fixed long before a household's current income and cannot be an effect
-of it. Finally, we quantify the fragility of the causal claim with formal
-sensitivity analysis, benchmarking the strength an unobserved confounder would need
-against the strongest observed one [CIT: Cinelli & Hazlett, 2020].
+of it. Finally, we quantify the claim's fragility with the formal sensitivity
+analysis introduced above.
 
 Climbing the ladder deflates the naive reading at every step. The within-municipality
 gap between students above and below the local median income is 56–72 points; after
 adjustment, roughly half survives—a consistent causal estimate of about 35 points,
 or ~0.37 of a standard deviation, stable across all five municipalities and robust
-to completion selection (reweighting moves it by at most two points). The mechanism,
+to completion selection (reweighting moves it by about two to three points). The mechanism,
 however, is not what a material reading would predict: observable household
 resources mediate only about a tenth of the effect, leaving it overwhelmingly
 *direct*—that is, operating through channels we do not observe. And the surviving
 estimate is fragile: an unobserved confounder no stronger than parental education
-would be sufficient to erase it. The most-cited candidate, innate ability, is
+would be sufficient to erase it in most of the five municipalities. The most-cited
+candidate, innate ability, is
 partly defused—it predicts scores but bears weakly on *household* income—yet broader
 family background does not enjoy that reprieve.
 

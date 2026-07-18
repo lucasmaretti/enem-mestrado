@@ -35,7 +35,7 @@ from utils.preprocessing import (
 )
 
 
-CIDADES_PADRAO = ["Caruaru", "Imperatriz", "Jundiaí"]
+CIDADES_PADRAO = ["Caruaru", "Imperatriz", "Jundiaí", "Londrina", "Sobral"]
 LIMIARES_PADRAO = ["mediana", "q1", "q3"]
 
 
@@ -70,8 +70,16 @@ def processar_cidade(df_enem, cidade, limiares, output_dir, com_graficos):
             df=df_cidade.copy(), tipo_limiar=limiar
         )
 
+        # Mediadores a jusante (renda -> recursos -> nota) + renda contínua.
+        # Exportados como colunas extra, FORA das covariáveis do PS: são
+        # mediadores/tratamento, não confundidores pré-tratamento.
+        mediadores = [
+            "infraestrutura_tecnologica", "total_bens_residenciais",
+            "densidade_pessoas_por_quarto", "proporcao_carros", "renda_per_capita",
+        ]
         df_saida = pd.concat(
-            [X_covariates, df_clean["media_provas"], df_clean["tratamento"]], axis=1
+            [X_covariates, df_clean[mediadores],
+             df_clean["media_provas"], df_clean["tratamento"]], axis=1
         )
 
         nome_arquivo = f"dataframe_{limiar}_{slug}.csv"

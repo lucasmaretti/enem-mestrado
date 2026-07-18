@@ -470,7 +470,7 @@ def analisar_distribuicao_notas(df, coluna_notas='media_provas'):
     plt.show()
 
 import pandas as pd
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.preprocessing import OneHotEncoder
 
 def preparar_dados_para_avaliacao_causal(
     df,
@@ -513,8 +513,9 @@ def preparar_dados_para_avaliacao_causal(
     df['tratamento'] = (df[coluna_renda] > limiar_renda).astype(int)
 
     # Covariáveis
-    cat_vars = ['sexo', 'cor_raca', 'nivel_educacional_pais']
-    num_vars = ['faixa_etaria', 'qtd_pessoas_moram_residencia']
+    # nivel_educacional_pais é escala ordinal 0–5: tratada como numérica (sem OHE)
+    cat_vars = ['sexo', 'cor_raca']
+    num_vars = ['faixa_etaria', 'qtd_pessoas_moram_residencia', 'nivel_educacional_pais']
 
     # Tratar valores ausentes
     missing_values = df[cat_vars + num_vars + [coluna_resultado, 'tratamento']].isnull().sum()
@@ -525,27 +526,41 @@ def preparar_dados_para_avaliacao_causal(
     print(f"Tamanho do DataFrame após remoção de valores ausentes: {len(df_clean)} (de {len(df)})")
 
     # Codificar variáveis categóricas
+    # Categoria de referência para cor_raca = 'branca' (convenção da literatura brasileira)
+    # Ordem explícita: 'branca' primeiro → dropada com drop='first'
+    TODAS_COR_RACA = ['branca', 'amarela', 'indigena',
+                      'nao_dispoe_informacao', 'nao_informado', 'parda', 'preta']
+    cor_raca_presentes = [c for c in TODAS_COR_RACA if c in df_clean['cor_raca'].unique()]
+    sexo_cats = sorted(df_clean['sexo'].unique())
+
     try:
-        encoder = OneHotEncoder(drop='first', sparse_output=False)
+        encoder = OneHotEncoder(
+            categories=[sexo_cats, cor_raca_presentes],
+            drop='first',
+            sparse_output=False
+        )
     except TypeError:
-        encoder = OneHotEncoder(drop='first', sparse=False)
+        encoder = OneHotEncoder(
+            categories=[sexo_cats, cor_raca_presentes],
+            drop='first',
+            sparse=False
+        )
 
     encoded_cats = encoder.fit_transform(df_clean[cat_vars])
 
     encoded_feature_names = []
     for i, feature in enumerate(cat_vars):
-        categories = encoder.categories_[i][1:]  # Exclui a primeira
+        categories = encoder.categories_[i][1:]  # Exclui a primeira (referência)
         encoded_feature_names.extend([f"{feature}_{cat}" for cat in categories])
 
     encoded_df = pd.DataFrame(encoded_cats, columns=encoded_feature_names, index=df_clean.index)
 
-    # Padronizar variáveis numéricas
-    scaler = StandardScaler()
-    scaled_num = scaler.fit_transform(df_clean[num_vars])
-    scaled_df = pd.DataFrame(scaled_num, columns=num_vars, index=df_clean.index)
+    # Variáveis numéricas exportadas sem padronização (valores brutos)
+    # Nota: StandardScaler omitido intencionalmente — distorceria diagnósticos de balanço (ASMD)
+    num_df = df_clean[num_vars].copy()
 
     # Combinar todas as covariáveis
-    X_covariates = pd.concat([scaled_df, encoded_df], axis=1)
+    X_covariates = pd.concat([num_df, encoded_df], axis=1)
     covariates_list = X_covariates.columns.tolist()
 
     print(f"Covariáveis finais: {covariates_list}")

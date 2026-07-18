@@ -1,0 +1,140 @@
+\section{Data and study design}\label{sec:data}
+
+\subsection{Data source}
+
+We use the public microdata from the 2023 \textit{Exame Nacional do Ensino Médio} (ENEM),
+released by Brazil's National Institute for Educational Studies and Research (INEP). The file
+records, for each of roughly 3.9~million registrants, performance on the exam's
+knowledge-area components and essay, together with a socioeconomic questionnaire completed at
+enrollment. The questionnaire is the source of our treatment and control variables; it is
+self-reported, a point we return to in discussing the study's limitations. Throughout, the
+outcome is the candidate's simple mean across the five ENEM components---the four knowledge
+areas (natural sciences, humanities, languages, and mathematics) and the essay---a continuous
+and approximately normal measure (national mean $\approx$\,540, SD $\approx$\,95).
+
+\subsection{A within-municipality, multi-site design}
+
+The economic meaning of a given household income is local: the same nominal income buys
+different living standards, faces different labour markets, and sits in different supplies of
+schooling across Brazil's municipalities. Pooling candidates nationally and splitting them at
+a single income threshold would therefore conflate \textit{region} with \textit{income}---a
+poor household in São Paulo and a comfortable one in Maranhão could fall on the same side of a
+national cut. We avoid this by working \textbf{within municipalities}: in each site we define
+economic advantage relative to that municipality's own income distribution, holding the local
+cost of living, labour market, and the municipal supply of schooling---the market all candidates
+in a site face---common by construction. The design fixes these \textit{between-site} differences;
+it does not, by itself, hold fixed an individual family's access to particular schools or
+neighbourhoods within the city, a distinction we return to when classifying omitted variables
+(Section~\ref{sec:discussion}).
+
+We analyse five municipalities chosen to span the national income range while varying regional
+context: Jundiaí (São Paulo, Southeast), Londrina (Paraná, South), and three Northeastern
+cities---Caruaru (Pernambuco), Sobral (Ceará), and Imperatriz (Maranhão). The set runs from a
+high-income Southeastern industrial centre to a lower-income Northeastern one, with the mean
+ENEM score falling monotonically along that gradient (Table~\ref{tab:samples}). We stress that
+this is \textbf{not} a nationally representative sample, and we make no pooled, population-level
+claim. Instead the design treats each municipality as an independent replication of the same
+causal question: convergence of the estimate across five heterogeneous sites is our robustness
+argument, traded deliberately against the fragile external validity of a single pooled
+estimate. We return to the limits of this generalisability in the discussion.
+
+\subsection{Treatment, outcome, and adjustment set}
+
+\paragraph{Treatment} Within each municipality, a candidate is treated if household income
+\textit{per capita}---reported household income divided by the number of residents---exceeds the
+\textbf{local median}, and is a control otherwise. The median is computed within the
+\textbf{analytic sample of complete test-takers} in each municipality, so the treatment contrast
+is defined on the completer income distribution; the selection correction of
+Section~\ref{sec:methodology} reweights estimates \textit{within} this fixed contrast rather
+than redefining the threshold on the registrant population. Binarising a continuous variable
+discards information, and we read the resulting estimand accordingly: the effect of moving from
+the lower to the upper half of a community's income distribution, i.e.\ of \textit{relative}
+economic advantage, not of a marginal \textit{real}, and not of any particular income level.
+
+\paragraph{Outcome} The candidate's mean ENEM component score, in points; we also report
+effects in within-municipality standard-deviation units to ease comparison across sites with
+different score dispersions (Table~\ref{tab:samples}).
+
+\paragraph{Adjustment set} Our covariates are restricted to genuinely \textbf{pre-treatment}
+characteristics---those fixed before, and so not caused by, current household income: age band,
+sex, self-declared race, and \textbf{parental education} (a 0--5 schooling scale). The treatment
+of parental education is deliberate and consequential. A parent's schooling is determined
+decades before a household's current income and cannot be a downstream effect of it; it is
+therefore a pre-treatment \textbf{confounder}, to be adjusted for, and not a \textit{mediator}
+of the income effect. Conditioning on it as if it were a channel---as some treatments of these
+data do---amounts to controlling away part of the very confounding the design must address. We
+exclude from the adjustment set all variables that plausibly lie \textit{downstream} of income,
+in particular household material resources: these are candidate \textbf{mediators}, analysed as
+such in Section~\ref{sec:results}, and adjusting for them here would bias the total effect we
+seek.
+
+\subsection{Analytic samples}
+
+Table~\ref{tab:samples} describes the five analytic samples. Within each municipality, treated
+and control groups are of comparable size (the per-capita-income median splits each city into
+near-halves), totalling between 3{,}757 and 6{,}383 candidates. The final column reports the
+\textbf{raw within-municipality gap}: the unadjusted mean-score difference between above- and
+below-median candidates, which ranges from 56 to 72 points (roughly 0.6--0.7 local SD). This is
+the association the analysis sets out to deflate---the rung-one quantity from which the climb to
+a causal estimate begins.
+
+\begin{table}[ht]
+    \centering
+    \caption{Analytic samples by municipality (ENEM 2023, complete-test-takers). Treatment =
+    household income per capita above the local median. Raw gap = unadjusted mean-score
+    difference (treated $-$ control), in points.}
+    \label{tab:samples}
+    \begin{tabular}{llrrrrrr}
+        \hline
+        Municipality & Region & $N$ & Treated & Control & Mean & SD & Raw gap \\
+        \hline
+        Jundiaí (SP)    & Southeast & 3{,}757 & 1{,}756 & 2{,}001 & 586.1 & 87.2 & 61.8 \\
+        Londrina (PR)   & South     & 5{,}485 & 2{,}608 & 2{,}877 & 569.0 & 91.2 & 65.3 \\
+        Caruaru (PE)    & Northeast & 5{,}914 & 2{,}853 & 3{,}061 & 553.1 & 92.0 & 58.1 \\
+        Sobral (CE)     & Northeast & 4{,}573 & 2{,}041 & 2{,}532 & 548.1 & 105.0 & 72.3 \\
+        Imperatriz (MA) & Northeast & 6{,}383 & 2{,}996 & 3{,}387 & 534.9 & 93.6 & 56.4 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Exam completion and selection}
+
+The analytic samples above are restricted to candidates who completed all exam components;
+nationally, on the order of 46\% of registrants do not, leaving the exam blank or attending
+only one of the two test days. Completion is not random with respect to the treatment: it is
+itself income-graded. Across our five municipalities the overall completion rate ranges from
+69\% to 74\%, but it rises within each city from the bottom to the top of the local income
+distribution---from roughly 56--67\% in Q1 to 76--87\% in Q5, a gradient of about $+11$ to $+28$
+percentage points (Table~\ref{tab:completion}). Because completion is \textbf{post-treatment}
+and correlated with income, simply discarding non-completers risks a form of selection bias:
+the analytic sample is a non-random, income-related subset of the population the estimand
+concerns.
+
+\begin{table}[ht]
+    \centering
+    \caption{Exam-completion rate (\%) by within-municipality income quintile. Completion =
+    completed all components. Quintiles are computed within each municipality, on registrants
+    with valid income data (ties broken by rank order), so each city's overall rate equals the
+    mean of its five quintile rates by construction. The income gradient is itself steeper in
+    the higher-income Southern and Southeastern cities ($+27$ to $+28$~pp) than in the
+    Northeastern ones ($+11$ to $+14$~pp), where even bottom-quintile completion is
+    comparatively high (65--67\% versus 56--59\%).}
+    \label{tab:completion}
+    \begin{tabular}{lrrrrrrr}
+        \hline
+        Municipality & Q1 & Q2 & Q3 & Q4 & Q5 & Overall & Q5\,$-$\,Q1 \\
+        \hline
+        Jundiaí (SP)    & 59.4 & 67.3 & 75.3 & 81.2 & 87.1 & 74.1 & $+27.7$ \\
+        Londrina (PR)   & 56.0 & 63.9 & 70.0 & 75.6 & 82.6 & 69.6 & $+26.6$ \\
+        Caruaru (PE)    & 67.2 & 70.9 & 72.6 & 71.4 & 79.2 & 72.3 & $+12.0$ \\
+        Sobral (CE)     & 66.7 & 71.3 & 70.1 & 75.0 & 80.9 & 72.8 & $+14.2$ \\
+        Imperatriz (MA) & 64.6 & 66.7 & 66.9 & 69.1 & 75.5 & 68.6 & $+10.9$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+We address this directly rather than assume it away. We model the probability of completion as
+a function of observed characteristics and reweight the analytic sample by the inverse of that
+probability, so that the weighted sample reconstructs the registrant population on observables;
+the construction is detailed in Section~\ref{sec:methodology} and its (small) effect on the
+estimates reported in Section~\ref{sec:results}.

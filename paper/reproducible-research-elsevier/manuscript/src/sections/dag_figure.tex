@@ -1,0 +1,31 @@
+% DAG da estrutura causal assumida (Figura 3 do paper).
+% Compartilhado entre sections/discussion.tex (corpo do manuscrito) e
+% figure3_dag.tex (standalone para upload como arquivo de figura no IJED).
+\begin{tikzpicture}[
+    node distance = 1.6cm and 2.2cm,
+    var/.style  = {draw, rounded corners, minimum height=0.75cm, minimum width=1.5cm,
+                   font=\small, inner sep=4pt},
+    unob/.style = {var, dashed},
+    lbl/.style  = {font=\scriptsize\itshape, midway},
+    arr/.style  = {-{Stealth[length=2.4mm]}, semithick},
+    uarr/.style = {arr, dashed}
+]
+    \node[var]  (T) {$T$: relative income};
+    \node[var]  (Y) [right=4.6cm of T] {$Y$: ENEM score};
+    \node[var]  (X) [above=1.4cm of T] {$X$: parental educ., demographics};
+    \node[unob] (U) [above=1.4cm of Y] {$U$: family background (unobserved)};
+    \node[var]  (M) [below right=1.0cm and 0.7cm of T, anchor=west]
+                    {$M$: household assets};
+    \node[var]  (S) [below=2.1cm of Y] {$S$: schooling};
+
+    \draw[arr]  (X) -- (T);
+    \draw[arr]  (X.south east) -- (Y.north west);
+    \draw[uarr] (U.south west) -- (T.north east);
+    \draw[uarr] (U) -- (Y);
+    \draw[arr]  (T) -- (Y) node[lbl, above] {direct};
+    \draw[arr]  (T) -- (M);
+    \draw[arr]  (M) -- (Y.south west);
+    \draw[arr]  (T.south) to[bend right=18] (S.west);
+    \draw[arr]  (S) -- (Y);
+    \draw[uarr] (U.east) to[bend left=55] (S.east);
+\end{tikzpicture}

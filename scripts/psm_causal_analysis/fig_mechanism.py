@@ -44,5 +44,5 @@ ax.set_title("Where does the income effect run? Almost entirely direct",
 ax.legend(frameon=False, loc="upper right", fontsize=9)
 ax.spines[["top", "right"]].set_visible(False)
 fig.tight_layout()
-fig.savefig(OUT, dpi=150, bbox_inches="tight")
+fig.savefig(OUT, dpi=300, bbox_inches="tight")
 print("saved:", OUT)

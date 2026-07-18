@@ -97,6 +97,6 @@ axB.spines[["top", "right"]].set_visible(False)
 fig.suptitle("Predictive dominance, causal modesty: income on the ENEM",
              fontsize=13, y=1.02, x=0.01, ha="left", weight="bold")
 fig.tight_layout()
-fig.savefig(OUT, dpi=150, bbox_inches="tight")
+fig.savefig(OUT, dpi=300, bbox_inches="tight")
 print("saved:", OUT)
 print(cdf.to_string(index=False))

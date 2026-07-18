@@ -1,75 +1,72 @@
-\documentclass[11pt,a4paper,roman]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
-% \usepackage[spanish,es-lcroman]{babel}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scale=0.75]{geometry}
+\usepackage{parskip}
+\pagestyle{empty}
 
-% moderncv themes
-\moderncvstyle{classic}                            % style options are 'casual' (default), 'classic', 'oldstyle' and 'banking'
-\moderncvcolor{black}                              % color options 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
-% \renewcommand{\familydefault}{\sfdefault}         % to set the default font; use '\sfdefault' for the default sans serif font, '\rmdefault' for the default roman one, or any tex font name
-\nopagenumbers{}                                  % uncomment to suppress automatic page numbering for CVs longer than one page
-
-% character encoding
-\usepackage[utf8]{inputenc}                       % if you are not using xelatex ou lualatex, replace by the encoding you are using
-
-\renewcommand\labelitemi{•}
-
-% adjust the page margins
-\usepackage[scale=0.8]{geometry}
-\usepackage{enumitem}
-\setlist[enumerate]{align=left}
-%\setlength{\hintscolumnwidth}{3cm}                % if you want to change the width of the column with the dates
-%\setlength{\makecvtitlenamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
-
-% todo change text below
-% personal data
-\name{}{Dr. Federico Tartarini}
-% \title{Postdoctoral scholar}                               % optional, remove / comment the line if not wanted
-\address{Postdoctoral scholar at SinBerBEST, Berkeley Education Alliance for Research in Singapore}{1 Create Way, \#11-01, CREATE Tower}{Singapore 138602} % optional, remove / comment the line if not wanted; the "postcode city" and and "country" arguments can be omitted or provided empty
-% \phone[mobile]{000-000-000-000}                   % optional, remove / comment the line if not wanted
-% \phone[fixed]{+2~(345)~678~901}                    % optional, remove / comment the line if not wanted
-% \phone[fax]{+3~(456)~789~012}                      % optional, remove / comment the line if not wanted
-% todo change text below
-\email{federicotartarini@berkeley.edu}                               % optional, remove / comment the line if not wanted
-%\homepage{www.johndoe.com}                         % optional, remove / comment the line if not wanted
-% \extrainfo{Berkeley Education Alliance for Research in Singapore}                 % optional, remove / comment the line if not wanted
-%\photo[64pt][0.4pt]{picture}                       % optional, remove / comment the line if not wanted; '64pt' is the height the picture must be resized to, 0.4pt is the thickness of the frame around it (put it to 0pt for no frame) and 'picture' is the name of the picture file
-%\quote{Some quote}                                 % optional, remove / comment the line if not wanted
-
-
-%----------------------------------------------------------------------------------
-%            content
-%----------------------------------------------------------------------------------
 \begin{document}
-%-----       letter       ---------------------------------------------------------
-% recipient data
-% todo change text below
-\recipient{Cover letter to the Editor}{of the journal of Building and Environment}
-\date{\today}
-% todo change text below
-\opening{Dear Professor Nesreen K. Ghaddar,}
 
-\makelettertitle
+\begin{flushright}
+    São Carlos, Brazil\\
+    \today
+\end{flushright}
 
-% todo change text below
-We submit an original research article entitled ``'' for consideration to be published in XXXXXXXXXXXX.
-The authors are XXXXXXXXXXXXXXXXXXX.
-We are experts in XXXXXXXXXXXXXXXXXXX.
-We confirm that this manuscript it is not currently under consideration for publication in any other journal.
+\textbf{Cover letter --- submission to the \textit{International Journal of Educational
+Development}}
 
-% todo summarized key findings
+Dear Editors,
 
-% todo summarize methodology
+We are pleased to submit the original research article \textbf{``Beyond purchasing power: how
+much of Brazil's income--achievement gap is causal, and what transmits it?''} for consideration
+in the \textit{International Journal of Educational Development}.
 
-% todo summarize conclusions
+Family income is the strongest individual-level predictor of performance on ENEM, Brazil's
+national secondary-exit and university-entrance examination---a pattern routinely read, in
+Brazil and in other highly unequal middle-income countries, as a mandate for income-based
+policy. Our study asks the question that reading skips: how much of the association is causal,
+through what channels it operates, and how robust it is to the confounding an observational
+design cannot exclude. Using the public ENEM 2023 microdata across five municipalities chosen
+to span Brazil's regional and income heterogeneity, we find that roughly half of the raw
+within-municipality gap survives adjustment ($\approx$\,0.37~SD, strikingly stable across
+sites); that measured household assets transmit only about a tenth of it; and that the
+surviving estimate is fragile to unobserved confounding no stronger than parental education.
+We argue the gap is largely a signature of family advantage that income proxies but does not
+constitute---and we calibrate the policy implication explicitly: a transfer at the scale of
+Bolsa Família covers only 6--30\% of the income contrast we estimate, so cash alone is a weak
+lever for closing achievement gaps.
 
-% todo summarize impact
+We believe the manuscript fits the journal's scope on three counts. First, it addresses a live
+educational-policy question in a large middle-income country, with a conclusion directly
+relevant to the design of equity policy in unequal settings. Second, it is substantive rather
+than methodological: quantitative causal-inference and sensitivity tools are used in service of
+the policy question, and the paper's broader lesson---that predictive importance, increasingly
+read off machine-learning models, is not causal or policy importance---speaks to a growing
+practice in education-policy analysis. Third, it engages the question of open educational
+microdata: the analysis is fully reproducible from public INEP microdata, and the paper
+discusses the measurement and data-access agenda that would sharpen such evidence.
 
-Please do not hesitate to contact me if I can be of any further assistance.
-Thank you in advance for considering our research for publication.
+For transparency: parts of this analysis originate in the corresponding author's master's
+research; the present manuscript substantially revises and extends that work, including new
+analyses, and in line with Elsevier policy the dissertation does not constitute prior
+publication. The manuscript is not under consideration elsewhere, all authors approve the
+submission, and we have no competing interests to declare. The submission follows the journal's
+double-anonymized format: author information is confined to the title page, and the anonymized
+manuscript withholds the code-repository link, which is available to the editors on request.
+
+Thank you for considering our work.
 
 \bigskip
 
-% todo change text below
-Dr. Federico Tartarini, PhD\\
-Postdoctoral scholar at SinBerBEST, BEARS
+Sincerely,
+
+\vspace{1.5em}
+
+Lucas de Carvalho Leitão Maretti (corresponding author)\\
+Universidade de São Paulo, São Carlos, SP, Brazil\\
+lucas.maretti@gmail.com
+
+Paulino Ribeiro Villas Boas\\
+Instituto de Ciências Matemáticas e de Computação, Universidade de São Paulo, São Carlos, SP, Brazil
 
 \end{document}

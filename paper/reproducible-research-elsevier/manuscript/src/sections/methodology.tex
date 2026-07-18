@@ -164,5 +164,13 @@ no matched pairs (see Supplementary Material).
 Data preparation uses Python (DuckDB, pandas, scikit-learn); causal estimation uses R
 (\texttt{WeightIt}, \texttt{marginaleffects}, \texttt{Matching}, \texttt{cobalt},
 \texttt{mediation}, \texttt{sensemakr}). All analyses fix the random seed and are scripted
-end-to-end; code and derived datasets are available in the project repository---a deliberate
-stance given the reproducibility concerns motivating the study (Section~\ref{sec:introduction}).
+end-to-end; code and derived datasets are available in
+\ifdefined\ANONSUBMISSION
+a public repository (link withheld for double-anonymized review; available to the editors on
+request and to be made public on acceptance)%
+\else
+the project repository%
+\fi
+---a deliberate stance given the reproducibility concerns motivating the study
+(Section~\ref{sec:introduction}). The underlying microdata are the public ENEM 2023 microdata
+released by INEP.

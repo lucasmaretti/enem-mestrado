@@ -1,0 +1,7 @@
+Highlights
+
+- Income tops predictive models of ENEM, but its adjusted effect is ~0.37 SD.
+- Household assets transmit only about a tenth; the rest is direct, unmeasured.
+- Fragile: confounding as strong as parental education erases it in most sites.
+- Consistent across five municipalities; robust to exam-completion selection.
+- Under either reading, income transfers alone are a weak lever for the gap.

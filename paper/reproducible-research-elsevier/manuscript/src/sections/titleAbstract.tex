@@ -3,6 +3,9 @@
     \title{Beyond purchasing power: how much of Brazil's income--achievement
     gap is causal, and what transmits it?}
 
+% Submissão double-anonymized (IJED): compilar via main_anon.tex, que define
+% \ANONSUBMISSION — o bloco de autores fica de fora do PDF cego.
+\ifdefined\ANONSUBMISSION\else
     \author[label1]{Lucas de Carvalho Leitão Maretti\corref{mycorrespondingauthor}}
     \ead{lucas.maretti@gmail.com}
     \author[label2]{Paulino Ribeiro Villas Boas}
@@ -16,19 +19,20 @@
     \address[label2]{Instituto de Ciências Matemáticas e de Computação, Universidade de São Paulo, São Carlos, SP, Brazil}
 
     \cortext[mycorrespondingauthor]{Corresponding author}
+\fi
 
     \begin{abstract}
 Family income is the strongest individual-level predictor of performance on Brazil's
 national exam (ENEM), a pattern often read as a mandate for income-based policy. We ask
-how much of this association is causal, through what channels it operates, and how robust
-it is to unobserved confounding. Using ENEM 2023 microdata for five municipalities
+how much of the association is causal, through what channels, and how robust to
+unobserved confounding. Using ENEM 2023 microdata for five municipalities
 spanning regions and income levels, we estimate the effect of above-median household
 income with propensity-score matching and, as our primary estimator, augmented
 inverse-probability weighting, decompose it via causal mediation, and stress-test it with
-formal sensitivity analysis. Unlike analyses that route the income effect through parental
+sensitivity analysis. Unlike analyses that route the income effect through parental
 education, we treat parental schooling as a pre-treatment confounder.
 The adjusted effect is modest and consistent across contexts ($\approx$\,0.37 standard
-deviations) and robust to differential exam-completion selection---but it is conditional on the
+deviations) and robust to exam-completion selection---but it is conditional on the
 observed adjustment set: unobserved confounding no stronger than parental education would drive
 it to zero in most sites. Measured household assets mediate only about a tenth of it (a fifth at
 most); the large direct remainder is unmeasured---consistent with non-material family advantage,
@@ -51,8 +55,8 @@ findings caution against reading predictive importance as causal or policy impor
     \end{highlights}
 
     \begin{keyword}
-        causal inference \sep sensitivity analysis \sep augmented inverse-probability weighting \sep
-        causal mediation \sep educational inequality \sep ENEM \sep Brazil \sep cultural capital
+        educational inequality \sep family income \sep causal inference \sep
+        sensitivity analysis \sep ENEM \sep Brazil \sep cultural capital
     \end{keyword}
 
 \end{frontmatter}

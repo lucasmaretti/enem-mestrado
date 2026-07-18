@@ -2,8 +2,13 @@
 
 \section*{Supplementary Material}\label{sec:appendix}
 
+% Numeração S1, S2, ... para as tabelas suplementares (em vez do ".8" do
+% contador contínuo do elsarticle).
+\setcounter{table}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+
 %%% ----------------------------------------------------------------
-\subsection*{Table S1: Machine-learning models and predictive importance}
+\subsection*{Tables S1--S2: Machine-learning models and predictive importance}
 %%% ----------------------------------------------------------------
 
 Table~\ref{tab:ml} summarises the predictive performance of four machine-learning models trained
@@ -56,7 +61,7 @@ Technological infrastructure  & 0.045 \\
 \end{table}
 
 %%% ----------------------------------------------------------------
-\subsection*{Table S2: Covariate balance for the matching consistency check}
+\subsection*{Table S3: Covariate balance for the matching consistency check}
 %%% ----------------------------------------------------------------
 
 Table~\ref{tab:balance} reports the standardised mean differences (SMD) for all covariates before
@@ -100,7 +105,7 @@ education: ordinal 0--5 scale.
 \end{table}
 
 %%% ----------------------------------------------------------------
-\subsection*{S3: Rosenbaum bounds and why they are not used as primary}
+\subsection*{Rosenbaum bounds and why they are not used as primary}
 %%% ----------------------------------------------------------------
 
 For completeness we note the fate of Rosenbaum sensitivity bounds, the more familiar tool in this
